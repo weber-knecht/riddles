@@ -794,3 +794,150 @@ input[type='text'] {
 .nonogram .cell.focus {
   background: var(--selection);
 }
+
+/* Logical board: a window of clues above the cross-out grid. */
+.logical {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  container-type: inline-size;
+}
+/* The only part of a puzzle page that scrolls. */
+.logical .clues {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--fg);
+  scrollbar-width: thin;
+}
+.logical .intro {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font: 500 13px/1.3 var(--font-print);
+}
+.logical ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A clue is a full-width row; a tap strikes it through. */
+.logical .clues button {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 0;
+  border: 0;
+  border-top: 1px dotted var(--grid-line);
+  border-radius: 0;
+  font: 500 15px/1.3 var(--font-print);
+  text-align: left;
+}
+/* Fifteen lines leave the clues less room, so the text is a size smaller. */
+.logical.large .clues button {
+  font-size: 14px;
+}
+.logical .clues .num {
+  flex: none;
+  min-width: 1.5em;
+  font-weight: 700;
+}
+.logical .clues .struck .text {
+  color: var(--muted);
+  text-decoration: line-through 2px var(--ink-pen);
+}
+/* The small grid gives up some width, and with it height, to show more clues. */
+.logical .sheet {
+  display: grid;
+  flex: none;
+  align-self: center;
+  width: 88%;
+  grid-template-columns: minmax(17cqw, max-content) minmax(0, 1fr);
+  outline: none;
+}
+.logical.large .sheet {
+  width: 100%;
+}
+.logical .col-labels,
+.logical .row-labels {
+  display: grid;
+  color: var(--ink-given);
+  font: 700 3.2cqw/1 var(--font-label);
+}
+.logical.large .col-labels,
+.logical.large .row-labels {
+  font-size: 3cqw;
+}
+.logical .col-labels {
+  grid-template-columns: repeat(var(--side), minmax(0, 1fr));
+  align-items: end;
+  min-height: 15cqw;
+}
+/* Column labels read upwards, starting at the grid. */
+.logical .col-labels span {
+  justify-self: center;
+  padding-inline-start: 0.5em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.logical .row-labels {
+  grid-template-rows: repeat(var(--side), minmax(0, 1fr));
+}
+.logical .row-labels span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5em;
+  white-space: nowrap;
+}
+.logical .grid {
+  display: grid;
+  grid-template: repeat(var(--side), minmax(0, 1fr)) / repeat(var(--side), minmax(0, 1fr));
+  aspect-ratio: 1;
+  touch-action: none;
+  cursor: pointer;
+}
+.logical .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+  border-right: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+}
+/* Blocks are outlined in print, which also draws the staircase. */
+.logical .cell.edge-r {
+  border-right: 2px solid var(--grid-bold);
+}
+.logical .cell.edge-b {
+  border-bottom: 2px solid var(--grid-bold);
+}
+.logical .cell.first-c {
+  border-left: 2px solid var(--grid-bold);
+}
+.logical .cell.first-r {
+  border-top: 2px solid var(--grid-bold);
+}
+.logical .cell svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: var(--ink-pen);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logical .cell.tick svg {
+  width: 74%;
+  height: 74%;
+  stroke-width: 2.2;
+}
+.logical .cell.focus {
+  background: var(--selection);
+}

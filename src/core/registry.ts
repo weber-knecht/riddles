@@ -2,6 +2,7 @@ import type { PuzzlePlugin } from './types'
 import { sudokuPlugin } from '../puzzles/sudoku'
 import { binairoPlugin } from '../puzzles/binairo'
 import { nonogramPlugin } from '../puzzles/nonogram'
+import { logicalPlugin } from '../puzzles/logical'
 
 /**
  * All puzzle plugins in menu order. Plugins are typed with their own
@@ -12,6 +13,7 @@ export const plugins: PuzzlePlugin[] = [
   sudokuPlugin as unknown as PuzzlePlugin,
   binairoPlugin as unknown as PuzzlePlugin,
   nonogramPlugin as unknown as PuzzlePlugin,
+  logicalPlugin as unknown as PuzzlePlugin,
 ]
 
 export const pluginById: Record<string, PuzzlePlugin> = Object.fromEntries(

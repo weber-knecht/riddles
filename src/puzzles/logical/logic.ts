@@ -269,6 +269,7 @@ export const logicalLogic: PuzzleLogic<LogicalPuzzle, LogicalSolution, LogicalSt
     { id: 'large', label: 'Large' },
   ],
   supportsPencil: false,
+  fillsPage: true,
   generate,
   initialState,
   check,

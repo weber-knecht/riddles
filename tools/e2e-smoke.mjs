@@ -124,8 +124,8 @@ let t = await cdp.text()
 check('menu renders', t.includes('Riddles') && t.includes('New puzzle · Easy') && t.includes('New puzzle · 10×10 · Easy'), t.split('\n')[0])
 check('menu has no placeholder puzzle', !t.includes('Counts'))
 check('footer shows volume and print time', /Vol\. \d+\.\d+\.\d+\s+Printed \d{4}-\d\d-\d\d \d\d:\d\d UTC$/.test(t.trim()), t.trim().split('\n').slice(-2).join(' | '))
-check('each entry has a tagline', ['9×9', '0 and 1', 'picture logic'].every((w) => t.includes(w)))
-check('one pen circle per choice row', await cdp.eval(`[...document.querySelectorAll('.choice')].length === 5 && [...document.querySelectorAll('.choice')].every((row) => row.querySelectorAll('svg').length === 1 && row.querySelector('[aria-pressed="true"] svg'))`))
+check('each entry has a tagline', ['9×9', '0 and 1', 'picture logic', 'who owns what'].every((w) => t.includes(w)))
+check('one pen circle per choice row', await cdp.eval(`[...document.querySelectorAll('.choice')].length === 7 && [...document.querySelectorAll('.choice')].every((row) => row.querySelectorAll('svg').length === 1 && row.querySelector('[aria-pressed="true"] svg'))`))
 check('no continue initially', !t.includes('Continue at the bookmark'))
 
 // Fonts are self-hosted and precached
@@ -414,6 +414,145 @@ await cdp.click('.running-head .back')
 await sleep(300)
 await cdp.eval(`localStorage.removeItem('riddles.v1.game.nonogram')`)
 
+// ---- Logical ----
+const LOGICAL = 'section[aria-label="Logical"]'
+await cdp.navigate(BASE)
+check('logical entry offers sizes and levels', (await cdp.eval(`[...document.querySelectorAll('${LOGICAL} .choice button')].map(b => b.textContent.trim()).join(',')`)) === 'Small,Large,Easy,Medium,Hard')
+check('logical new button names the size', (await cdp.text()).includes('New puzzle · Small · Easy'))
+await cdp.click(`${LOGICAL} .choice button`, 'Medium')
+await cdp.click(`${LOGICAL} button`, 'New puzzle')
+await cdp.waitFor(`document.querySelector('.logical .cell')`, 20000)
+const lg = await cdp.eval(`JSON.parse(localStorage.getItem('riddles.v1.game.logical'))`)
+check('logical saved small medium with clues and solution', lg.sizeId === 'small' && lg.difficulty === 'medium' && lg.puzzle.k === 3 && lg.puzzle.n === 5 && lg.puzzle.clues.length >= 5 && lg.puzzle.clues.length <= 10 && lg.solution.length === 3, `seed ${lg.seed}, ${lg.puzzle.clues.length} clues`)
+check('logical page title names the size', (await cdp.text()).includes('LOGICAL · SMALL'))
+check('logical tools are undo, eraser and check', (await cdp.eval(`[...document.querySelectorAll('.toolrow button')].map(b => b.textContent.trim()).join(',')`)) === 'Undo,Eraser,Check')
+check('logical prints the opening sentence and numbered clues', await cdp.eval(`document.querySelector('.logical .intro').textContent === ${JSON.stringify(lg.puzzle.intro)} && [...document.querySelectorAll('.logical .clues li')].map(li => li.textContent).join('|') === ${JSON.stringify(lg.puzzle.clues.map((c, i) => `${i + 1}.${c}`).join('|'))}`))
+check('logical grid is a staircase of three blocks', (await cdp.eval(`document.querySelectorAll('.logical .cell').length`)) === 75)
+check('logical rows start with the names, columns with the second category', await cdp.eval(`[...document.querySelectorAll('.logical .row-labels span')].slice(0, 5).map(e => e.textContent).join() === ${JSON.stringify(lg.puzzle.categories[0].labels.join())} && [...document.querySelectorAll('.logical .col-labels span')].slice(0, 5).map(e => e.textContent).join() === ${JSON.stringify(lg.puzzle.categories[1].labels.join())}`))
+check('logical clue text is print, labels are the label face', await cdp.eval(`getComputedStyle(document.querySelector('.logical .clues button')).fontFamily.includes('Besley') && getComputedStyle(document.querySelector('.logical .row-labels')).fontFamily.includes('Libre Franklin')`))
+// The page is one screen high; only the clue window scrolls.
+const logicalLayout = async (name, minWindow) => {
+  const m = await cdp.eval(`(() => {
+    const q = (s) => document.querySelector(s).getBoundingClientRect()
+    const w = document.querySelector('.logical .clues'), wr = w.getBoundingClientRect(), sheet = q('.logical .sheet'), tools = q('.toolrow, .solved-actions')
+    const labels = [...document.querySelectorAll('.logical .row-labels span, .logical .col-labels span')].map((e) => e.getBoundingClientRect())
+    const gridTop = q('.logical .grid').top
+    w.scrollTop = 40
+    const scrolled = w.scrollTop
+    const gridStays = q('.logical .grid').top === gridTop && scrollY === 0
+    w.scrollTop = 0
+    return { page: document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth, window: wr.height, scrolled, gridStays,
+      onScreen: wr.bottom <= sheet.top && sheet.bottom <= tools.top && tools.bottom <= innerHeight,
+      labels: labels.every((r) => r.left >= sheet.left - 0.5 && r.top >= sheet.top - 0.5), cell: q('.logical .cell').width }
+  })()`)
+  check(`${name}: the page does not scroll`, m.page)
+  check(`${name}: the clue window is at least ${minWindow}px high and scrolls on its own`, m.window >= minWindow && m.scrolled > 0 && m.gridStays, `${Math.round(m.window)}px`)
+  check(`${name}: clues, grid and buttons are all on screen`, m.onScreen)
+  check(`${name}: labels stay inside the board`, m.labels, `cell ${m.cell.toFixed(1)}px`)
+}
+await logicalLayout('logical small', 200)
+await cdp.eval(`document.getElementById('app').insertAdjacentHTML('afterbegin', '<div class="banner" role="status" data-test><span>A new edition is out.</span><button>Reload</button></div>')`)
+await logicalLayout('logical small below the update banner', 100)
+await cdp.eval(`document.querySelector('.banner[data-test]').remove()`)
+
+let lSide = 10
+const lPoint = (r, c) => `[g.left + (${c} + 0.5) * g.width / ${lSide}, g.top + (${r} + 0.5) * g.height / ${lSide}]`
+const lEvents = (steps) => cdp.eval(`(() => {
+  const grid = document.querySelector('.logical .grid'); const g = grid.getBoundingClientRect()
+  const ev = (type, [x, y]) => grid.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 3, pointerType: 'touch', button: 0, isPrimary: true }))
+  ${steps} })()`)
+const lTap = async (r, c) => { await lEvents(`ev('pointerdown', ${lPoint(r, c)}); ev('pointerup', ${lPoint(r, c)})`); await sleep(30) }
+const lDrag = async (r1, c1, r2, c2) => { await lEvents(`ev('pointerdown', ${lPoint(r1, c1)}); ev('pointermove', ${lPoint(r2, c2)}); ev('pointerup', ${lPoint(r2, c2)})`); await sleep(50) }
+// The grid keeps empty placeholders for the missing corner, so a cell sits at row * side + column.
+const lMark = (r, c) => cdp.eval(`(() => { const k = document.querySelector('.logical .grid').children[${r} * ${lSide} + ${c}].className; return k.includes('tick') ? 'tick' : k.includes('cross') ? 'cross' : '' })()`)
+const lMarks = () => cdp.eval(`document.querySelectorAll('.logical .cell.cross, .logical .cell.tick').length`)
+const lSaved = () => cdp.eval(`JSON.parse(localStorage.getItem('riddles.v1.game.logical')).state`)
+
+await lTap(0, 0)
+check('logical first tap is a cross', (await lMark(0, 0)) === 'cross' && (await cdp.eval(`!!document.querySelector('.logical .cell.cross svg')`)))
+await lTap(0, 0)
+check('logical second tap is a tick', (await lMark(0, 0)) === 'tick')
+check('logical tick crosses out nothing else', (await lMarks()) === 1)
+check('logical tap leaves no highlight', await cdp.eval(`!document.querySelector('.logical .cell.focus')`))
+await cdp.click('button', 'Undo')
+check('logical undo takes back one tap', (await lMark(0, 0)) === 'cross')
+await lTap(0, 0)
+await lTap(0, 0)
+check('logical third tap empties the cell', (await lMark(0, 0)) === '' && (await lMarks()) === 0)
+// A drag crosses the empty cells of a run and leaves a tick alone.
+await lTap(1, 2); await lTap(1, 2)
+await lDrag(1, 0, 1, 4)
+check('logical drag crosses a run around a tick', (await Promise.all([0, 1, 2, 3, 4].map((c) => lMark(1, c)))).join() === 'cross,cross,tick,cross,cross')
+await cdp.click('button', 'Undo')
+check('logical undo reverts the whole stroke', (await Promise.all([0, 1, 2, 3, 4].map((c) => lMark(1, c)))).join() === ',,tick,,')
+await lDrag(0, 3, 7, 3)
+check('logical drag runs down a column across blocks', (await Promise.all([0, 1, 2, 3, 4, 5, 6, 7, 8].map((r) => lMark(r, 3)))).join() === 'cross,cross,cross,cross,cross,cross,cross,cross,')
+await cdp.click('button', 'Eraser')
+await lDrag(0, 3, 9, 3)
+await lTap(1, 2)
+check('logical eraser clears taps and runs', (await lMarks()) === 0)
+await cdp.click('button', 'Eraser')
+// Keyboard: the focus starts at the cell touched last, here row 1, column 2
+for (const key of ['ArrowRight', 'ArrowRight', ' ']) {
+  await cdp.eval(`document.querySelector('.logical .sheet').dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(key)}, bubbles: true }))`)
+  await sleep(40)
+}
+check('logical keyboard moves a highlighted focus cell and marks it', (await lMark(1, 4)) === 'cross' && (await lMarks()) === 1 && (await cdp.eval(`document.querySelector('.logical .grid').children[14].className.includes('focus')`)))
+await cdp.click('button', 'Undo')
+// Striking a clue
+await cdp.click('.logical .clues button', '2.')
+check('logical tap strikes a clue through in pen', await cdp.eval(`(() => { const b = document.querySelectorAll('.logical .clues button')[1]; return b.className.includes('struck') && getComputedStyle(b.querySelector('.text')).textDecorationLine === 'line-through' && document.querySelectorAll('.logical .struck').length === 1 })()`))
+check('logical struck clue is saved', (await lSaved()).struck.join() === lg.puzzle.clues.map((_, i) => i === 1).join())
+// Check: a wrong cross and a wrong tick are both mistakes
+const lCol = (cat, person) => (cat - 1) * 5 + lg.solution[cat][person]
+await lTap(0, lCol(1, 0))
+await cdp.click('button', 'Check')
+check('logical wrong cross is a mistake', (await cdp.text()).includes('Contains mistakes.'))
+await lTap(0, lCol(1, 0))
+await cdp.click('button', 'Check')
+check('logical right tick is correct so far', (await cdp.text()).includes('Correct so far.'))
+const wrongCol = (lCol(1, 0) + 1) % 5
+await lTap(0, wrongCol); await lTap(0, wrongCol)
+await cdp.click('button', 'Check')
+check('logical wrong tick is a mistake', (await cdp.text()).includes('Contains mistakes.'))
+await lTap(0, wrongCol)
+// Leave and continue: marks and the struck clue are restored
+await cdp.click('.running-head .back')
+await sleep(300)
+check('logical bookmark names number, size and level', (await cdp.text()).includes(`No. ${lg.seed} · Small · Medium`))
+await cdp.click(`${LOGICAL} button`, 'Continue')
+await cdp.waitFor(`document.querySelector('.logical .cell')`)
+check('logical state restored after continue', (await lMark(0, lCol(1, 0))) === 'tick' && (await lMarks()) === 1 && (await cdp.eval(`document.querySelectorAll('.logical .struck').length`)) === 1)
+// Solve: tick every name against its items; the block of the two other categories stays empty
+for (let p = 0; p < 5; p++) for (const cat of [1, 2]) if ((await lMark(p, lCol(cat, p))) !== 'tick') { await lTap(p, lCol(cat, p)); await lTap(p, lCol(cat, p)) }
+await cdp.click('button', 'Check')
+check('logical solved with only the name blocks ticked', await cdp.eval(`!!document.querySelector('.board-frame .stamp') && document.querySelectorAll('.logical .cell.tick').length === 10 && localStorage.getItem('riddles.v1.game.logical') === null`))
+await lTap(6, 1)
+await cdp.click('.logical .clues button', '1.')
+check('logical solved board ignores taps on cells and clues', (await lMarks()) === 10 && (await cdp.eval(`document.querySelectorAll('.logical .struck').length`)) === 1)
+await logicalLayout('logical solved page', 200)
+await cdp.click('.solved-actions button', 'Contents')
+await sleep(300)
+// The large size: four categories, fifteen lines
+await cdp.click(`${LOGICAL} .choice button`, 'Large')
+await cdp.click(`${LOGICAL} .choice button`, 'Hard')
+await cdp.click(`${LOGICAL} button`, 'New puzzle')
+await cdp.waitFor(`document.querySelector('.logical .cell')`, 20000)
+const lg4 = await cdp.eval(`JSON.parse(localStorage.getItem('riddles.v1.game.logical'))`)
+lSide = 15
+check('logical large hard has four categories and at most thirteen clues', lg4.puzzle.k === 4 && lg4.puzzle.clues.length <= 13 && (await cdp.eval(`document.querySelectorAll('.logical .cell').length`)) === 150, `seed ${lg4.seed}, ${lg4.puzzle.clues.length} clues`)
+await logicalLayout('logical large', 160)
+await cdp.eval(`document.getElementById('app').insertAdjacentHTML('afterbegin', '<div class="banner" role="status" data-test><span>A new edition is out.</span><button>Reload</button></div>')`)
+await logicalLayout('logical large below the update banner', 100)
+await cdp.eval(`document.querySelector('.banner[data-test]').remove()`)
+await lTap(14, 4); await lTap(14, 4)
+check('logical large: the last cell of the staircase takes a tick', (await lMark(14, 4)) === 'tick' && (await lMarks()) === 1)
+await lTap(14, 5)
+check('logical large: a tap beside the staircase does nothing', (await lMarks()) === 1)
+await cdp.click('.running-head .back')
+await sleep(300)
+await cdp.eval(`localStorage.removeItem('riddles.v1.game.logical')`)
+
 // Corrupt record -> notice
 await cdp.eval(`localStorage.setItem('riddles.v1.game.sudoku', '{"schema":99}')`)
 await cdp.navigate(BASE)
@@ -463,7 +602,7 @@ check('discard returns to a clean menu', !(await cdp.text()).includes('Continue 
 await cdp.navigate(BASE + '?bench')
 await cdp.waitFor(`document.body.innerText.includes('Done.')`, 240000)
 t = await cdp.text()
-check('benchmark finishes with a row per puzzle size', t.includes('Slowest overall') && (await cdp.eval(`document.querySelectorAll('.bench tbody tr').length`)) === 5, t.split('\n').filter((l) => l.includes('Slowest overall')).join(''))
+check('benchmark finishes with a row per puzzle size', t.includes('Slowest overall') && (await cdp.eval(`document.querySelectorAll('.bench tbody tr').length`)) === 7, t.split('\n').filter((l) => l.includes('Slowest overall')).join(''))
 await cdp.click('button', 'Back to the app')
 await cdp.waitFor(`document.querySelector('section[aria-label="Sudoku"]')`)
 check('benchmark page leads back to the app', true)
