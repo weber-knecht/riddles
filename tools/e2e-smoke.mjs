@@ -124,8 +124,9 @@ let t = await cdp.text()
 check('menu renders', t.includes('Riddles') && t.includes('New puzzle · Easy') && t.includes('New puzzle · 10×10 · Easy'), t.split('\n')[0])
 check('menu has no placeholder puzzle', !t.includes('Counts'))
 check('footer shows volume and print time', /Vol\. \d+\.\d+\.\d+\s+Printed \d{4}-\d\d-\d\d \d\d:\d\d UTC$/.test(t.trim()), t.trim().split('\n').slice(-2).join(' | '))
-check('each entry has a tagline', ['9×9', '0 and 1', 'picture logic', 'who owns what'].every((w) => t.includes(w)))
-check('one pen circle per choice row', await cdp.eval(`[...document.querySelectorAll('.choice')].length === 7 && [...document.querySelectorAll('.choice')].every((row) => row.querySelectorAll('svg').length === 1 && row.querySelector('[aria-pressed="true"] svg'))`))
+check('each entry has a tagline', ['9×9', '0 and 1', 'random pattern', 'hidden picture', 'who owns what'].every((w) => t.includes(w)))
+check('entries are in the agreed order', (await cdp.eval(`[...document.querySelectorAll('main section[aria-label]')].map(s => s.getAttribute('aria-label')).join()`)) === 'Sudoku,Binairo,Nonogram,Pictures,Logical')
+check('one pen circle per choice row', await cdp.eval(`[...document.querySelectorAll('.choice')].length === 9 && [...document.querySelectorAll('.choice')].every((row) => row.querySelectorAll('svg').length === 1 && row.querySelector('[aria-pressed="true"] svg'))`))
 check('no continue initially', !t.includes('Continue at the bookmark'))
 
 // Fonts are self-hosted and precached
@@ -414,6 +415,85 @@ await cdp.click('.running-head .back')
 await sleep(300)
 await cdp.eval(`localStorage.removeItem('riddles.v1.game.nonogram')`)
 
+// ---- Pictures ----
+// A random Nonogram in progress must stay untouched by everything below.
+await cdp.navigate(BASE)
+await cdp.click('section[aria-label="Nonogram"] button', 'New puzzle')
+await cdp.waitFor(`document.querySelector('.nonogram .cell')`, 20000)
+const nonogramBefore = await cdp.eval(`localStorage.getItem('riddles.v1.game.nonogram')`)
+await cdp.click('.running-head .back')
+await sleep(300)
+const PICTURES = 'section[aria-label="Pictures"]'
+const pGame = () => cdp.eval(`JSON.parse(localStorage.getItem('riddles.v1.game.pictures'))`)
+const pHad = (key) => cdp.eval(`(JSON.parse(localStorage.getItem('riddles.v1.settings')).had ?? {})[${JSON.stringify(key)}] ?? []`)
+// One tap per cell, with a pause so the board has rendered the previous one.
+const pFill = (cells, n) => cdp.eval(`(async () => {
+  const grid = document.querySelector('.nonogram .grid'); const r = grid.getBoundingClientRect(); const n = ${n}
+  for (const i of ${JSON.stringify(cells)}) {
+    const opts = { bubbles: true, clientX: r.left + ((i % n) + 0.5) * r.width / n, clientY: r.top + (Math.floor(i / n) + 0.5) * r.height / n, pointerId: 4, pointerType: 'touch', button: 0, isPrimary: true }
+    grid.dispatchEvent(new PointerEvent('pointerdown', opts)); grid.dispatchEvent(new PointerEvent('pointerup', opts))
+    await new Promise((done) => setTimeout(done, 20))
+  } })()`)
+await cdp.click(`${PICTURES} button`, 'New puzzle')
+await cdp.waitFor(`localStorage.getItem('riddles.v1.game.pictures') && document.querySelector('.nonogram .cell')`, 20000)
+const pg = await pGame()
+check('pictures saved a 10x10 puzzle whose solution has a title', pg.sizeId === '10' && pg.puzzle.n === 10 && pg.puzzle.rows.length === 10 && pg.solution.cells.length === 100 && /^[A-Z]/.test(pg.solution.title), `seed ${pg.seed}, ${pg.solution.title}`)
+check('pictures page uses the nonogram board with the cross tool', (await cdp.text()).includes('PICTURES · 10×10') && (await cdp.eval(`[...document.querySelectorAll('.toolrow button')].map(b => b.textContent.trim()).join(',')`)) === 'Undo,Eraser,Cross,Check')
+check('pictures does not show the title before solving', !(await cdp.text()).includes(pg.solution.title))
+check('pictures notes the picture as had', (await pHad('pictures/10/easy')).length === 1)
+await checkFit('pictures 10x10')
+const pFilled = (g) => g.solution.cells.map((v, i) => (v ? i : -1)).filter((i) => i >= 0)
+await pFill(pFilled(pg).slice(1), 10)
+await sleep(100)
+await cdp.click('button', 'Check')
+check('pictures unfinished picture is correct so far', (await cdp.text()).includes('Correct so far.'))
+await pFill(pFilled(pg).slice(0, 1), 10)
+await sleep(100)
+await cdp.click('button', 'Check')
+const pSolved = await cdp.eval(`(() => {
+  const line = document.querySelector('.solved-line'); if (!line) return null
+  const cap = line.querySelector('.caption'), stamp = line.querySelector('.stamp'), grid = document.querySelector('.nonogram .grid').getBoundingClientRect()
+  return { caption: cap.textContent, font: getComputedStyle(cap).fontFamily, stampTop: stamp.getBoundingClientRect().top, gridBottom: grid.bottom, inFrame: !!document.querySelector('.board-frame .stamp'), filled: document.querySelectorAll('.nonogram .cell.filled').length, saved: localStorage.getItem('riddles.v1.game.pictures') }
+})()`)
+check('pictures solved page names the picture in handwriting', pSolved && pSolved.caption === `${pg.solution.title}.` && pSolved.font.includes('Kalam'), pSolved && pSolved.caption)
+check('pictures stamp stands below the board, not on the picture', pSolved && !pSolved.inFrame && pSolved.stampTop >= pSolved.gridBottom - 4 && pSolved.filled === pFilled(pg).length && pSolved.saved === null, pSolved && `${Math.round(pSolved.stampTop)} below ${Math.round(pSolved.gridBottom)}`)
+await checkFit('pictures solved page')
+// Next puzzle never repeats a picture
+const pTitles = [pg.solution.title]
+const pIds = new Set()
+for (let k = 0; k < 8; k++) {
+  await cdp.click('.solved-actions button', 'Next puzzle')
+  await cdp.waitFor(`localStorage.getItem('riddles.v1.game.pictures') && document.querySelector('.nonogram .cell') && !document.querySelector('.stamp')`, 20000)
+  const g = await pGame()
+  pTitles.push(g.solution.title)
+  await pFill(pFilled(g), 10)
+  await sleep(60)
+  await cdp.click('button', 'Check')
+  await cdp.waitFor(`document.querySelector('.solved-line')`)
+}
+for (const id of await pHad('pictures/10/easy')) pIds.add(id)
+check('nine pictures in a row are all different', new Set(pTitles).size === 9 && pIds.size === 9, pTitles.join(', '))
+await cdp.click('.solved-actions button', 'Contents')
+await sleep(300)
+check('pictures leaves no bookmark after solving, nonogram keeps its own', await cdp.eval(`localStorage.getItem('riddles.v1.game.pictures') === null && localStorage.getItem('riddles.v1.game.nonogram') === ${JSON.stringify(nonogramBefore)}`) && (await cdp.eval(`!!document.querySelector('section[aria-label="Nonogram"] .bookmark') && !document.querySelector('${PICTURES} .bookmark')`)))
+// A typed number gives its picture every time, mirrored the same way
+const pTyped = []
+for (let k = 0; k < 2; k++) {
+  await cdp.eval(`(() => { const i = document.querySelector('#seed'); i.value = 'pict22'; i.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+  await cdp.click(`${PICTURES} .choice button`, '15×15')
+  await cdp.click(`${PICTURES} .choice button`, 'Hard')
+  await cdp.click(`${PICTURES} button`, 'New puzzle')
+  if (k === 1) await cdp.click(`${PICTURES} button`, 'Discard')
+  await cdp.waitFor(`localStorage.getItem('riddles.v1.game.pictures') && document.querySelector('.nonogram .cell')`, 20000)
+  pTyped.push(await pGame())
+  if (k === 0) await checkFit('pictures 15x15')
+  if (k === 0) await checkFitWithBanner('pictures 15x15')
+  await cdp.click('.running-head .back')
+  await sleep(300)
+}
+check('a typed number gives the same picture twice and is noted once', pTyped[0].seed === 'PCT22' && pTyped[1].seed === 'PCT22' && JSON.stringify(pTyped[0].solution) === JSON.stringify(pTyped[1].solution) && JSON.stringify(pTyped[0].puzzle) === JSON.stringify(pTyped[1].puzzle) && pTyped[0].puzzle.n === 15 && (await pHad('pictures/15/hard')).length === 1, `${pTyped[0].seed}: ${pTyped[0].solution.title}`)
+await cdp.eval(`localStorage.removeItem('riddles.v1.game.pictures'); localStorage.removeItem('riddles.v1.game.nonogram')`)
+
 // ---- Logical ----
 const LOGICAL = 'section[aria-label="Logical"]'
 await cdp.navigate(BASE)
@@ -602,7 +682,7 @@ check('discard returns to a clean menu', !(await cdp.text()).includes('Continue 
 await cdp.navigate(BASE + '?bench')
 await cdp.waitFor(`document.body.innerText.includes('Done.')`, 240000)
 t = await cdp.text()
-check('benchmark finishes with a row per puzzle size', t.includes('Slowest overall') && (await cdp.eval(`document.querySelectorAll('.bench tbody tr').length`)) === 7, t.split('\n').filter((l) => l.includes('Slowest overall')).join(''))
+check('benchmark finishes with a row per puzzle size', t.includes('Slowest overall') && (await cdp.eval(`document.querySelectorAll('.bench tbody tr').length`)) === 9, t.split('\n').filter((l) => l.includes('Slowest overall')).join(''))
 await cdp.click('button', 'Back to the app')
 await cdp.waitFor(`document.querySelector('section[aria-label="Sudoku"]')`)
 check('benchmark page leads back to the app', true)

@@ -2,6 +2,7 @@ import type { PuzzlePlugin } from './types'
 import { sudokuPlugin } from '../puzzles/sudoku'
 import { binairoPlugin } from '../puzzles/binairo'
 import { nonogramPlugin } from '../puzzles/nonogram'
+import { picturesPlugin } from '../puzzles/pictures'
 import { logicalPlugin } from '../puzzles/logical'
 
 /**
@@ -13,6 +14,7 @@ export const plugins: PuzzlePlugin[] = [
   sudokuPlugin as unknown as PuzzlePlugin,
   binairoPlugin as unknown as PuzzlePlugin,
   nonogramPlugin as unknown as PuzzlePlugin,
+  picturesPlugin as unknown as PuzzlePlugin,
   logicalPlugin as unknown as PuzzlePlugin,
 ]
 

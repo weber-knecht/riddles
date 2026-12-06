@@ -24,6 +24,11 @@ export interface SavedGame {
 export interface Settings {
   schema: typeof SCHEMA
   lastChoice: Record<string, { sizeId: string; difficulty: Difficulty }>
+  /**
+   * What the player has already been given by puzzle types that draw from a
+   * finite library: identities per `puzzleId/sizeId/difficulty`. See core/fresh.ts.
+   */
+  had?: Record<string, string[]>
 }
 
 export type LoadResult<T> =
@@ -147,8 +152,13 @@ export function createStore(kv: KeyValueStore) {
       const r = read(SETTINGS_KEY, isSettings)
       if (r.status !== 'ok') return
       const kept = Object.entries(r.value.lastChoice).filter(([id]) => known.has(id))
-      if (kept.length !== Object.keys(r.value.lastChoice).length)
-        write(SETTINGS_KEY, { ...r.value, lastChoice: Object.fromEntries(kept) })
+      const had = Object.entries(r.value.had ?? {})
+      const keptHad = had.filter(([key]) => known.has(key.split('/')[0] ?? ''))
+      if (kept.length !== Object.keys(r.value.lastChoice).length || keptHad.length !== had.length) {
+        const next: Settings = { ...r.value, lastChoice: Object.fromEntries(kept) }
+        if (r.value.had) next.had = Object.fromEntries(keptHad)
+        write(SETTINGS_KEY, next)
+      }
     },
   }
 }

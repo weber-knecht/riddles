@@ -538,6 +538,28 @@ input[type='text'] {
   transform: rotate(-9deg);
   pointer-events: none;
 }
+/* With a caption the stamp stands beside it, below the board, and the board stays in full view. */
+.solved-line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+.solved-line .caption {
+  margin: 0;
+  color: var(--warn);
+  font: 700 24px/1.1 var(--font-hand);
+  transform: rotate(-2deg);
+}
+.solved-line .stamp {
+  position: static;
+  flex: none;
+  padding: 3px 10px 1px;
+  border-width: 4px;
+  font-size: 28px;
+  transform: rotate(-6deg);
+}
 .solved-actions {
   margin-top: 6px;
 }

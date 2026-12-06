@@ -4,7 +4,7 @@ import { Solve, type SolveMode } from './shell/Solve'
 import { UpdateBanner } from './shell/UpdateBanner'
 import { pluginById, plugins } from './core/registry'
 import { defaultStore, type SavedGame, type Settings } from './core/storage'
-import { newSeed } from './core/rng'
+import { startNumber } from './core/fresh'
 import type { Difficulty } from './core/types'
 
 type Screen = { kind: 'menu' } | { kind: 'solve'; puzzleId: string; mode: SolveMode }
@@ -71,10 +71,35 @@ export function App() {
     store.saveSettings(next)
   }
 
+  /**
+   * The number of a new puzzle: the typed one, or a fresh one. For types with
+   * a finite library it is one the player has not had, and what it gives is noted.
+   */
+  function numberFor(
+    puzzleId: string,
+    sizeId: string,
+    difficulty: Difficulty,
+    typed: string | null,
+  ) {
+    const logic = pluginById[puzzleId]?.logic
+    if (!logic) return typed ?? ''
+    const { seed, settings: next } = startNumber(logic, sizeId, difficulty, typed, settings)
+    if (next !== settings) {
+      setSettings(next)
+      store.saveSettings(next)
+    }
+    return seed
+  }
+
   function onNew(puzzleId: string, sizeId: string, difficulty: Difficulty, seed: string | null) {
     setSeedInput('')
     setNotice(null)
-    enterSolve(puzzleId, { kind: 'new', sizeId, difficulty, seed: seed ?? newSeed() })
+    enterSolve(puzzleId, {
+      kind: 'new',
+      sizeId,
+      difficulty,
+      seed: numberFor(puzzleId, sizeId, difficulty, seed),
+    })
   }
 
   if (screen.kind === 'solve') {
@@ -100,7 +125,7 @@ export function App() {
                 kind: 'new',
                 sizeId: game.sizeId,
                 difficulty: game.difficulty,
-                seed: newSeed(),
+                seed: numberFor(game.puzzleId, game.sizeId, game.difficulty, null),
               },
             })
           }

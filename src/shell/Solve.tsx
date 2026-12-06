@@ -269,6 +269,9 @@ export function Solve(props: SolveProps) {
     }
   }
 
+  // A caption names what the finished board shows, so the stamp must not cover the board.
+  const caption = solved ? (logic.solvedCaption?.(game.puzzle, game.solution) ?? null) : null
+
   return (
     <main class={`page${logic.fillsPage ? ' fill' : ''}`}>
       {page(game)}
@@ -287,8 +290,16 @@ export function Solve(props: SolveProps) {
             readOnly={solved}
           />
         </BoardBoundary>
-        {solved && <h2 class="stamp">Solved</h2>}
+        {solved && caption === null && <h2 class="stamp">Solved</h2>}
       </div>
+      {caption !== null && (
+        <div class="solved-line">
+          <p class="caption" role="status">
+            {caption}
+          </p>
+          <h2 class="stamp">Solved</h2>
+        </div>
+      )}
       {solved ? (
         <div class="pair solved-actions">
           <button class="primary" onClick={() => props.onNewSame(game)}>
