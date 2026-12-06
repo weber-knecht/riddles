@@ -44,6 +44,14 @@ export interface PuzzleLogic<P = unknown, S = unknown, St = unknown> {
    */
   fillsPage?: boolean
   generate(rng: Rng, sizeId: string, difficulty: Difficulty): { puzzle: P; solution: S }
+  /**
+   * For types that draw from a finite library: names what `generate` will
+   * produce for this RNG, without producing it. The shell uses it to avoid
+   * handing out the same thing twice when it picks the puzzle number itself.
+   */
+  identity?(rng: Rng, sizeId: string, difficulty: Difficulty): string
+  /** A line for the solved page, such as the name of a revealed picture. */
+  solvedCaption?(puzzle: P, solution: S): string
   initialState(puzzle: P): St
   check(puzzle: P, solution: S, state: St): CheckResult
 }
