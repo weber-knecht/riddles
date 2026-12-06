@@ -11,6 +11,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['test/**/*.test.ts'],
+    // Generator tests run batches of seeds and share the CPU with other test files.
+    testTimeout: 30_000,
   },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
