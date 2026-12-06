@@ -1,0 +1,3280 @@
+{
+  "10": [
+    { "id": "fence", "title": "A fence", "level": "easy", "cells": "00000ad7ffad6b5ffeb500000" },
+    { "id": "bowl", "title": "A bowl", "level": "easy", "cells": "00000ffffffffff7f80000000" },
+    {
+      "id": "pot",
+      "title": "A cooking pot",
+      "level": "easy",
+      "cells": "00000ffdfe7f9fe7f9fe00000"
+    },
+    {
+      "id": "wall",
+      "title": "A brick wall",
+      "level": "easy",
+      "cells": "003def7800fdff7003feff800"
+    },
+    {
+      "id": "boombox",
+      "title": "A boombox",
+      "level": "easy",
+      "cells": "000003f3ffffeb5ad7ff00000"
+    },
+    { "id": "bucket", "title": "A bucket", "level": "easy", "cells": "fffff7f9fe7f9fe7f8fc3f0fc" },
+    {
+      "id": "bench-back",
+      "title": "A bench",
+      "level": "easy",
+      "cells": "000007f9fe7fbff4090200000"
+    },
+    { "id": "bone", "title": "A bone", "level": "easy", "cells": "0000000387fffffe1c0000000" },
+    { "id": "bridge", "title": "A bridge", "level": "easy", "cells": "00000409025e9feffc0000000" },
+    {
+      "id": "bus-double-decker",
+      "title": "A double-decker bus",
+      "level": "easy",
+      "cells": "003ffa57ffa53ffffd4a21000"
+    },
+    { "id": "bus-side", "title": "A bus", "level": "easy", "cells": "00000ffe95ff7ff5288400000" },
+    {
+      "id": "cake-layered",
+      "title": "A layered cake",
+      "level": "easy",
+      "cells": "000300c0003f0fc7f9fe7fbff"
+    },
+    { "id": "camera", "title": "A camera", "level": "easy", "cells": "1c1fefffcfedfb7edfcfffc00" },
+    {
+      "id": "ceiling-light",
+      "title": "A ceiling lamp",
+      "level": "easy",
+      "cells": "0c0300c0fc3f1fe7fbff00030"
+    },
+    {
+      "id": "curtains",
+      "title": "Curtains",
+      "level": "easy",
+      "cells": "ffdcef3fcff3f87c0f03c0f03"
+    },
+    { "id": "desk", "title": "A desk", "level": "easy", "cells": "00000ffe1e87a1e87a1a00000" },
+    {
+      "id": "desktop-classic",
+      "title": "A computer",
+      "level": "easy",
+      "cells": "7f90240902409fe7fbffe97ff"
+    },
+    {
+      "id": "email",
+      "title": "An envelope",
+      "level": "easy",
+      "cells": "003ffbf77be1ffffffffffc00"
+    },
+    {
+      "id": "factory",
+      "title": "A factory",
+      "level": "easy",
+      "cells": "00c0300e93f7fff827ff927ff"
+    },
+    {
+      "id": "fireplace",
+      "title": "A fireplace",
+      "level": "easy",
+      "cells": "fffff7f9fe619364d936003ff"
+    },
+    { "id": "garage", "title": "A garage", "level": "easy", "cells": "0c0fc7fbffc0fffc0fffc0fff" },
+    { "id": "gate", "title": "A gate", "level": "easy", "cells": "000002d2fdffeb5fffff00000" },
+    { "id": "laptop", "title": "A laptop", "level": "easy", "cells": "00000409024090240bff00000" },
+    {
+      "id": "medical-bag",
+      "title": "A first-aid kit",
+      "level": "easy",
+      "cells": "00078123fffff87f3fffffc00"
+    },
+    {
+      "id": "movie",
+      "title": "A clapperboard",
+      "level": "easy",
+      "cells": "0034bca7ffffffffffffffc00"
+    },
+    { "id": "muffin", "title": "A muffin", "level": "easy", "cells": "0c0787f9feffc002d0b42d0b4" },
+    { "id": "piano", "title": "Piano keys", "level": "easy", "cells": "ffecdb36cdb36cd82609827ff" },
+    {
+      "id": "room-service",
+      "title": "A serving dome",
+      "level": "easy",
+      "cells": "000000c0fc7f9fe7fbff00000"
+    },
+    {
+      "id": "sunglasses",
+      "title": "Sunglasses",
+      "level": "easy",
+      "cells": "00000003fffffcf7380000000"
+    },
+    {
+      "id": "table-furniture",
+      "title": "A table",
+      "level": "easy",
+      "cells": "00000ffd867f9024090200000"
+    },
+    {
+      "id": "toolbox",
+      "title": "A toolbox",
+      "level": "easy",
+      "cells": "00078223fffff7bdefffffc00"
+    },
+    { "id": "weight", "title": "A weight", "level": "easy", "cells": "00078120fc7f9fefffffffc00" },
+    { "id": "barn", "title": "A barn", "level": "easy", "cells": "0c0fc7fbcfffffff3fb7edfcf" },
+    {
+      "id": "cassette",
+      "title": "A cassette",
+      "level": "easy",
+      "cells": "001fefffffc2ffffff8700000"
+    },
+    {
+      "id": "cupcake",
+      "title": "A cupcake",
+      "level": "easy",
+      "cells": "0c030331feffdfe000b42d0b4"
+    },
+    { "id": "glasses", "title": "Glasses", "level": "easy", "cells": "00000003ff8c6497380000000" },
+    {
+      "id": "hamburger",
+      "title": "A hamburger",
+      "level": "easy",
+      "cells": "000fc7f80078bff001fe7f800"
+    },
+    {
+      "id": "printer",
+      "title": "A printer",
+      "level": "easy",
+      "cells": "3f0fc003ffff7ffe1c843f000"
+    },
+    { "id": "purse", "title": "A handbag", "level": "easy", "cells": "0007812048ffffffffffffc00" },
+    {
+      "id": "thermometer",
+      "title": "A thermometer",
+      "level": "easy",
+      "cells": "0c078120781e0781e0781e078"
+    },
+    { "id": "tooth", "title": "A tooth", "level": "easy", "cells": "7fbfffffffffdfe7f8fc330cc" },
+    {
+      "id": "wardrobe",
+      "title": "A wardrobe",
+      "level": "easy",
+      "cells": "7f9fe7f9fe6d9fe7f9fe7f884"
+    },
+    {
+      "id": "bread-slice",
+      "title": "A slice of bread",
+      "level": "easy",
+      "cells": "1e1fefffffffdfe6799e7f9fe"
+    },
+    {
+      "id": "curling",
+      "title": "A curling stone",
+      "level": "easy",
+      "cells": "0e00c7f0007fbfffffffffdfe"
+    },
+    { "id": "mosque", "title": "A mosque", "level": "easy", "cells": "000309e77bbf6fdfffcff3c00" },
+    {
+      "id": "rv-truck",
+      "title": "A camper van",
+      "level": "easy",
+      "cells": "003feffffe8a7efffd4a21000"
+    },
+    {
+      "id": "trash-can",
+      "title": "A dustbin",
+      "level": "easy",
+      "cells": "1e1fe7f9b66d9b66d9fe7f9fe"
+    },
+    {
+      "id": "ufo",
+      "title": "A flying saucer",
+      "level": "easy",
+      "cells": "000000c0783f3ffffcfc00000"
+    },
+    {
+      "id": "balloon",
+      "title": "A balloon",
+      "level": "easy",
+      "cells": "0c0781e0781e0300000008020"
+    },
+    {
+      "id": "bow-tie",
+      "title": "A bow tie",
+      "level": "easy",
+      "cells": "0000080787fffffe1e0100000"
+    },
+    {
+      "id": "bus-school",
+      "title": "A school bus",
+      "level": "easy",
+      "cells": "00000ff294fffff5288400000"
+    },
+    { "id": "car-side", "title": "A car", "level": "easy", "cells": "000003e124fffff5288400000" },
+    { "id": "church", "title": "A church", "level": "easy", "cells": "000300c0783f0ccffffff3fcf" },
+    {
+      "id": "clover",
+      "title": "A four-leaf clover",
+      "level": "easy",
+      "cells": "1e0781e3fff3fcfffc781e078"
+    },
+    { "id": "crown", "title": "A crown", "level": "easy", "cells": "00030ccfff7f9fe7f8007f800" },
+    {
+      "id": "emoticon-happy",
+      "title": "A smiling face",
+      "level": "easy",
+      "cells": "1e1fe7fbb7fffffeddce7f878"
+    },
+    { "id": "fridge", "title": "A fridge", "level": "easy", "cells": "3f1bc7f0007f1bc7f1fc7f0cc" },
+    { "id": "key", "title": "A key", "level": "easy", "cells": "00000303e0dff7ff98c600000" },
+    {
+      "id": "pumpkin",
+      "title": "A pumpkin",
+      "level": "easy",
+      "cells": "040306d9feffffffffff7f9b6"
+    },
+    {
+      "id": "shopping",
+      "title": "A shopping bag",
+      "level": "easy",
+      "cells": "0c0487f9fe6d9ce7f9fe7f9fe"
+    },
+    { "id": "sofa", "title": "A sofa", "level": "easy", "cells": "000cc7f8fcfff03fffff40800" },
+    {
+      "id": "sofa-single",
+      "title": "An armchair",
+      "level": "easy",
+      "cells": "000fc7f0fcfff03fffff40800"
+    },
+    { "id": "store", "title": "A shop", "level": "easy", "cells": "001fe7fbfffffffc4d127c800" },
+    {
+      "id": "trumpet",
+      "title": "A trumpet",
+      "level": "easy",
+      "cells": "0000000401fffff5f4f800000"
+    },
+    {
+      "id": "van-passenger",
+      "title": "A van",
+      "level": "easy",
+      "cells": "00000ff25afffffded8600000"
+    },
+    {
+      "id": "water-well",
+      "title": "A well",
+      "level": "easy",
+      "cells": "7f9feffd244d134003ff7f9fe"
+    },
+    {
+      "id": "ambulance",
+      "title": "An ambulance",
+      "level": "easy",
+      "cells": "003f8ee3bec67bfffd4a21000"
+    },
+    { "id": "bank", "title": "A bank", "level": "easy", "cells": "0c0fc7f8006d9b66d8b4003ff" },
+    {
+      "id": "butterfly",
+      "title": "A butterfly",
+      "level": "easy",
+      "cells": "000307bbefdafef7b9ee7b800"
+    },
+    {
+      "id": "dump-truck",
+      "title": "A dump truck",
+      "level": "easy",
+      "cells": "00000fc3fe7e5ffffd4a00000"
+    },
+    {
+      "id": "glass-cocktail",
+      "title": "A cocktail glass",
+      "level": "easy",
+      "cells": "fff037f8fc1e0300c0300c0fc"
+    },
+    { "id": "koala", "title": "A koala", "level": "easy", "cells": "00186ffefdbf5b63b0fc1e000" },
+    {
+      "id": "microwave",
+      "title": "A microwave oven",
+      "level": "easy",
+      "cells": "001fe81e0785e1781fff00000"
+    },
+    {
+      "id": "phone-classic",
+      "title": "A telephone",
+      "level": "easy",
+      "cells": "000fc61bb75e8cc6d9ce7f800"
+    },
+    {
+      "id": "podium-gold",
+      "title": "A winners' podium",
+      "level": "easy",
+      "cells": "000300c0000c0370dfb5ad7b7"
+    },
+    { "id": "truck", "title": "A lorry", "level": "easy", "cells": "003f8fe3fefe7ffffd4a21000" },
+    {
+      "id": "typewriter",
+      "title": "A typewriter",
+      "level": "easy",
+      "cells": "3f084230fcff986ffffffffff"
+    },
+    { "id": "basket", "title": "A basket", "level": "easy", "cells": "000301e048fffff739fe7f800" },
+    { "id": "bed", "title": "A bed", "level": "easy", "cells": "00000873dfb7ebfffe0100000" },
+    { "id": "castle", "title": "A castle", "level": "easy", "cells": "018060100e03c0bbffffcff3f" },
+    {
+      "id": "chef-hat",
+      "title": "A chef's hat",
+      "level": "easy",
+      "cells": "0c1fefffff7f8fc2d0fc3f0fc"
+    },
+    {
+      "id": "coffee",
+      "title": "A cup of coffee",
+      "level": "easy",
+      "cells": "7f9fd7f5ff7f1fc7f000ff800"
+    },
+    {
+      "id": "lightbulb",
+      "title": "A light bulb",
+      "level": "easy",
+      "cells": "1e0fc3f0fc3f0fc1e07800070"
+    },
+    {
+      "id": "snowflake",
+      "title": "A snowflake",
+      "level": "easy",
+      "cells": "0c0304cbff12048ffd320c030"
+    },
+    {
+      "id": "toaster",
+      "title": "A toaster",
+      "level": "medium",
+      "cells": "000783f1feffffbffbfeff800"
+    },
+    {
+      "id": "caravan",
+      "title": "A caravan",
+      "level": "medium",
+      "cells": "001fcdda32ffbfeffce010000"
+    },
+    { "id": "cup", "title": "A cup", "level": "medium", "cells": "7f902409fe7f9fe7f9fe7f8fc" },
+    {
+      "id": "cupboard",
+      "title": "A cupboard",
+      "level": "medium",
+      "cells": "3f1047f184411fc6d1b47f0cc"
+    },
+    {
+      "id": "elephant",
+      "title": "An elephant",
+      "level": "medium",
+      "cells": "000f0ff3fcff3fccdf3700000"
+    },
+    { "id": "iron", "title": "An iron", "level": "medium", "cells": "000000cc4a3ebfaffbf800000" },
+    {
+      "id": "piggy-bank",
+      "title": "A piggy bank",
+      "level": "medium",
+      "cells": "030fcff39ffffffffdfc7f1dc"
+    },
+    {
+      "id": "school",
+      "title": "A graduation cap",
+      "level": "medium",
+      "cells": "000303f3ff3f479334fc0c000"
+    },
+    {
+      "id": "snowman",
+      "title": "A snowman",
+      "level": "medium",
+      "cells": "0c0304cbff1e0781e0781e078"
+    },
+    {
+      "id": "speaker",
+      "title": "A loudspeaker",
+      "level": "medium",
+      "cells": "3f1cc731fc731b46d1b4730fc"
+    },
+    {
+      "id": "traffic-cone",
+      "title": "A traffic cone",
+      "level": "medium",
+      "cells": "0c030000301e000000fc3f1fe"
+    },
+    {
+      "id": "bottle-wine",
+      "title": "A wine bottle",
+      "level": "medium",
+      "cells": "080200c0301c0701c0701c070"
+    },
+    {
+      "id": "car-pickup",
+      "title": "A pickup truck",
+      "level": "medium",
+      "cells": "000000e024fffff5288400000"
+    },
+    {
+      "id": "coffin",
+      "title": "A coffin",
+      "level": "medium",
+      "cells": "1e0fc3708c370dc3f0fc1e078"
+    },
+    { "id": "eye", "title": "An eye", "level": "medium", "cells": "000003f186edfb7618fc00000" },
+    {
+      "id": "fruit-pear",
+      "title": "A pear",
+      "level": "medium",
+      "cells": "080001e0781e0fc3f0fc3f078"
+    },
+    {
+      "id": "hard-hat",
+      "title": "A hard hat",
+      "level": "medium",
+      "cells": "000000c0306d9b6ffcfc00000"
+    },
+    { "id": "lock", "title": "A padlock", "level": "medium", "cells": "0c048120fc7f9fe739fe7f9fe" },
+    { "id": "pig", "title": "A pig", "level": "medium", "cells": "73b337f9fe6dbff6198621078" },
+    {
+      "id": "radio-handheld",
+      "title": "A walkie-talkie",
+      "level": "medium",
+      "cells": "100401c048120781e0781e078"
+    },
+    {
+      "id": "stamper",
+      "title": "A rubber stamp",
+      "level": "medium",
+      "cells": "0c0781e0300c0fc7f9fe000fc"
+    },
+    {
+      "id": "alarm-light",
+      "title": "A warning light",
+      "level": "medium",
+      "cells": "001021e0fc3f0fc3f0fc3f1fe"
+    },
+    {
+      "id": "cabin-a-frame",
+      "title": "A cabin",
+      "level": "medium",
+      "cells": "000300c078120783f0cc7f9fe"
+    },
+    {
+      "id": "floppy",
+      "title": "A floppy disk",
+      "level": "medium",
+      "cells": "c0b1bc6f13fff03c0f03c0fff"
+    },
+    {
+      "id": "pillar",
+      "title": "A column",
+      "level": "medium",
+      "cells": "ff8fc000a82a0a82a0a82a0a8"
+    },
+    { "id": "sack", "title": "A sack", "level": "medium", "cells": "29078000783f1fe7f9feffdfe" },
+    {
+      "id": "town-hall",
+      "title": "A town hall",
+      "level": "medium",
+      "cells": "040000c0f8ffe49ffe49927cf"
+    },
+    {
+      "id": "tshirt-crew",
+      "title": "A T-shirt",
+      "level": "medium",
+      "cells": "000cc7fbffffdfe1e0781e000"
+    },
+    { "id": "bat", "title": "A bat", "level": "medium", "cells": "00000001867f8fc0c00000000" },
+    {
+      "id": "bathtub",
+      "title": "A bathtub",
+      "level": "medium",
+      "cells": "0380a2080230bfffffffffdfe"
+    },
+    {
+      "id": "bottle-soda",
+      "title": "A bottle",
+      "level": "medium",
+      "cells": "0c0300c0301c0701c0701c030"
+    },
+    {
+      "id": "bullhorn",
+      "title": "A megaphone",
+      "level": "medium",
+      "cells": "00004073fdff7fdff0cc30000"
+    },
+    {
+      "id": "candle",
+      "title": "A candle",
+      "level": "medium",
+      "cells": "0c0380e0300c0781e0785e1fe"
+    },
+    {
+      "id": "cards-club",
+      "title": "A club",
+      "level": "medium",
+      "cells": "0c0781e0787f9fe7f9fe0c030"
+    },
+    {
+      "id": "cellphone",
+      "title": "A mobile phone",
+      "level": "medium",
+      "cells": "3f0fc2108421084210843f0fc"
+    },
+    { "id": "door", "title": "A door", "level": "medium", "cells": "3f084210842108421084210fc" },
+    {
+      "id": "filter",
+      "title": "A funnel",
+      "level": "medium",
+      "cells": "7f9fe3f0781e0300c0300c010"
+    },
+    {
+      "id": "gondola",
+      "title": "A cable car",
+      "level": "medium",
+      "cells": "000481f3207f94a529fe7f800"
+    },
+    {
+      "id": "ladder",
+      "title": "A ladder",
+      "level": "medium",
+      "cells": "1207812078120481e0481e048"
+    },
+    {
+      "id": "lipstick",
+      "title": "A lipstick",
+      "level": "medium",
+      "cells": "040300c0300c0781e0781e078"
+    },
+    {
+      "id": "mortar-pestle",
+      "title": "A mortar and pestle",
+      "level": "medium",
+      "cells": "01804ff9fe7f9fe7f9fe7fbfe"
+    },
+    { "id": "skull", "title": "A skull", "level": "medium", "cells": "1e0fc7f9fe7f9327f8fc3e0a8" },
+    {
+      "id": "space-invaders",
+      "title": "A space invader",
+      "level": "medium",
+      "cells": "00084120fc6dbffbf68512000"
+    },
+    {
+      "id": "television-classic",
+      "title": "A television",
+      "level": "medium",
+      "cells": "000487fa0781e0581e07ffc00"
+    },
+    {
+      "id": "traffic-light",
+      "title": "A traffic light",
+      "level": "medium",
+      "cells": "3f1ce738fc739ce3f1ce330fc"
+    },
+    {
+      "id": "chess-king",
+      "title": "A chess king",
+      "level": "medium",
+      "cells": "040780c010779fe7f9fe000fe"
+    },
+    {
+      "id": "hospital-building",
+      "title": "A hospital",
+      "level": "medium",
+      "cells": "3e0a8e3fafffe49ffe49927cf"
+    },
+    {
+      "id": "kettle",
+      "title": "A kettle",
+      "level": "medium",
+      "cells": "3e1d8c037e7f97edfafebfbfe"
+    },
+    {
+      "id": "mushroom",
+      "title": "A mushroom",
+      "level": "medium",
+      "cells": "1e1ce73b7bdefff0c0781e078"
+    },
+    {
+      "id": "submarine",
+      "title": "A submarine",
+      "level": "medium",
+      "cells": "001fcccc000200c5ffff5fc00"
+    },
+    { "id": "taxi", "title": "A taxi", "level": "medium", "cells": "1e1fe40a01fffff9e7fffff03" },
+    {
+      "id": "beer",
+      "title": "A glass of beer",
+      "level": "medium",
+      "cells": "7f902798fc3f0fc3f0fc3f0fc"
+    },
+    { "id": "cat", "title": "A cat", "level": "medium", "cells": "00186739fe7f9fe7f9fe1e000" },
+    {
+      "id": "chair-rolling",
+      "title": "An office chair",
+      "level": "medium",
+      "cells": "1e0f83e0f8bec003f0300c048"
+    },
+    {
+      "id": "fire-extinguisher",
+      "title": "A fire extinguisher",
+      "level": "medium",
+      "cells": "070782703c0f03c0f03c0f03c"
+    },
+    { "id": "flag", "title": "A flag", "level": "medium", "cells": "7c1fe7f9fe7f9fe4790040100" },
+    {
+      "id": "flashlight",
+      "title": "A torch",
+      "level": "medium",
+      "cells": "3f0fc1e0780c0701c0701c070"
+    },
+    {
+      "id": "glass-mug",
+      "title": "A mug",
+      "level": "medium",
+      "cells": "3f8427fa7e9fa7edf9fe1f87e"
+    },
+    {
+      "id": "grave-stone",
+      "title": "A gravestone",
+      "level": "medium",
+      "cells": "1e0fc3f1847f1cc7f1fc1e1fe"
+    },
+    {
+      "id": "scale-balance",
+      "title": "A pair of scales",
+      "level": "medium",
+      "cells": "0c1fe4c9a669aa5e9c200c3ff"
+    },
+    {
+      "id": "silverware-fork-knife",
+      "title": "A knife and fork",
+      "level": "medium",
+      "cells": "a8aa6a9be6798c6308c2308c2"
+    },
+    { "id": "train", "title": "A train", "level": "medium", "cells": "3f1fe4c9327f9fe5e97a7f8c4" },
+    {
+      "id": "turtle",
+      "title": "A turtle",
+      "level": "medium",
+      "cells": "0c0300c186edcb4330fc33000"
+    },
+    {
+      "id": "calculator",
+      "title": "A calculator",
+      "level": "medium",
+      "cells": "3f104411fc551fc551fc550fc"
+    },
+    {
+      "id": "chess-pawn",
+      "title": "A chess pawn",
+      "level": "medium",
+      "cells": "0c0300c0780c0301e078000fc"
+    },
+    {
+      "id": "chess-rook",
+      "title": "A chess rook",
+      "level": "medium",
+      "cells": "551fc7f0f83e0f83e0f8001fc"
+    },
+    {
+      "id": "lamp",
+      "title": "A table lamp",
+      "level": "medium",
+      "cells": "1e0fc3f0fc7f9fe00020080fc"
+    },
+    {
+      "id": "sail-boat",
+      "title": "A sailboat",
+      "level": "medium",
+      "cells": "040281b0ee3b9ce7f9fe003ff"
+    },
+    { "id": "seal", "title": "A rosette", "level": "medium", "cells": "1e0fc33084330fc3f1fe52800" },
+    {
+      "id": "shoe-heel",
+      "title": "A high-heeled shoe",
+      "level": "medium",
+      "cells": "0000000c0703c1f3ebf200000"
+    },
+    {
+      "id": "skull-crossbones",
+      "title": "A skull and crossbones",
+      "level": "medium",
+      "cells": "1e0fc2d0fc3f078003cf3f303"
+    },
+    { "id": "tent", "title": "A tent", "level": "medium", "cells": "002008c0301e04833084ffc00" },
+    {
+      "id": "airballoon",
+      "title": "A hot-air balloon",
+      "level": "medium",
+      "cells": "0c0fc7f9fe3f0fc3f0300c030"
+    },
+    {
+      "id": "bag-suitcase",
+      "title": "A suitcase",
+      "level": "medium",
+      "cells": "1c0403f1fc6d1b46d1b47f0cc"
+    },
+    { "id": "bell", "title": "A bell", "level": "medium", "cells": "0c0783f0fc3f0fc3f1fe7f830" },
+    { "id": "bug", "title": "A beetle", "level": "medium", "cells": "120783f1fe331fe739fe3f078" },
+    {
+      "id": "cactus",
+      "title": "A cactus",
+      "level": "medium",
+      "cells": "0c0300c0300d9b66f0f00c030"
+    },
+    {
+      "id": "chess-bishop",
+      "title": "A chess bishop",
+      "level": "medium",
+      "cells": "0c0301e0f43b0fc3f078001fc"
+    },
+    {
+      "id": "chess-knight",
+      "title": "A chess knight",
+      "level": "medium",
+      "cells": "0e0781e058060381e078001fc"
+    },
+    { "id": "duck", "title": "A duck", "level": "medium", "cells": "180f06c3f03c0fc7fdfe7f8fc" },
+    {
+      "id": "flash",
+      "title": "A lightning bolt",
+      "level": "medium",
+      "cells": "3e0f83c0f03e0380c02008000"
+    },
+    { "id": "medal", "title": "A medal", "level": "medium", "cells": "7f8fc1e0783f0cc210cc3f078" },
+    {
+      "id": "shield",
+      "title": "A shield",
+      "level": "medium",
+      "cells": "0c0fc7f9fe7f9fe7f8fc3f030"
+    },
+    {
+      "id": "teddy-bear",
+      "title": "A teddy bear",
+      "level": "medium",
+      "cells": "3f1fe3f0cc3f3ffffd325e8cc"
+    },
+    {
+      "id": "umbrella",
+      "title": "An umbrella",
+      "level": "hard",
+      "cells": "1e0fc7f9fe0c0200802038060"
+    },
+    {
+      "id": "wizard-hat",
+      "title": "A wizard's hat",
+      "level": "hard",
+      "cells": "0c0300c0781e078270fc003fe"
+    },
+    {
+      "id": "chess-queen",
+      "title": "A chess queen",
+      "level": "hard",
+      "cells": "0c1b66d8fc3f0fc3e0f8001fc"
+    },
+    {
+      "id": "greenhouse",
+      "title": "A greenhouse",
+      "level": "hard",
+      "cells": "0c078331fe529ce7394a529fe"
+    },
+    { "id": "heart", "title": "A heart", "level": "hard", "cells": "331fefffffffdfe3f0780c000" },
+    { "id": "horse", "title": "A horse", "level": "hard", "cells": "0000703ffdff3fcb308431000" },
+    { "id": "monitor", "title": "A screen", "level": "hard", "cells": "7fa018060180601807ff0c078" },
+    {
+      "id": "roller-skate",
+      "title": "A roller skate",
+      "level": "hard",
+      "cells": "781c0781f07f1fe7f884738cc"
+    },
+    { "id": "stool", "title": "A stool", "level": "hard", "cells": "3f1fe7f8a4290fc2d1a648922" },
+    { "id": "tie", "title": "A tie", "level": "hard", "cells": "3e0700c0301e0781e0781c020" },
+    { "id": "trophy", "title": "A trophy", "level": "hard", "cells": "e1efdbf6fdffcfc3f0300c078" },
+    {
+      "id": "egg-easter",
+      "title": "An Easter egg",
+      "level": "hard",
+      "cells": "0c078120b47f9fe121b63f078"
+    },
+    {
+      "id": "jellyfish",
+      "title": "A jellyfish",
+      "level": "hard",
+      "cells": "1e0fc7f9fe7f8fc6d9b62d0fc"
+    },
+    {
+      "id": "ornament",
+      "title": "A bauble",
+      "level": "hard",
+      "cells": "0c0301e0cc3f1ae759fe21078"
+    },
+    { "id": "star", "title": "A star", "level": "hard", "cells": "000300c0787f8fc1e0fc33000" },
+    {
+      "id": "stocking",
+      "title": "A stocking",
+      "level": "hard",
+      "cells": "1f0441107c0e0380e0f83e0c0"
+    },
+    { "id": "tree", "title": "A tree", "level": "hard", "cells": "380fc7f9fe7f9fe7f0e008020" },
+    {
+      "id": "weather-sunny",
+      "title": "The sun",
+      "level": "hard",
+      "cells": "000304097a120485e9020c000"
+    },
+    {
+      "id": "cards-spade",
+      "title": "A spade",
+      "level": "hard",
+      "cells": "000301e0fc7f9fe7f8fc0c030"
+    },
+    {
+      "id": "ice-cream",
+      "title": "An ice cream",
+      "level": "hard",
+      "cells": "1e0783f1fe7f848120300c000"
+    },
+    {
+      "id": "kettlebell",
+      "title": "A kettlebell",
+      "level": "hard",
+      "cells": "1e0c4210fc3f1fe7f9fe3f0fc"
+    },
+    {
+      "id": "routes",
+      "title": "A signpost",
+      "level": "hard",
+      "cells": "0803e7f9e00f83e0802008030"
+    },
+    { "id": "spider", "title": "A spider", "level": "hard", "cells": "000843f17a3f1feffd7a4c902" },
+    {
+      "id": "water",
+      "title": "A drop of water",
+      "level": "hard",
+      "cells": "000301e0fc3f0fc7f8fc3f078"
+    },
+    {
+      "id": "billiards",
+      "title": "A billiard ball",
+      "level": "hard",
+      "cells": "1e1fe61b33ccf33ccd867f878"
+    },
+    { "id": "egg", "title": "An egg", "level": "hard", "cells": "0c0783f0fc7f9fe7f9fe3f078" },
+    {
+      "id": "lifebuoy",
+      "title": "A lifebuoy",
+      "level": "hard",
+      "cells": "1e1ce7fbcfa1685f3dfe73878"
+    },
+    {
+      "id": "unicycle",
+      "title": "A unicycle",
+      "level": "hard",
+      "cells": "1e0300c0303f0b42d08433078"
+    },
+    { "id": "ghost", "title": "A ghost", "level": "hard", "cells": "1e0fc7f9b6edbfeffbfeffa48" },
+    { "id": "ninja", "title": "A ninja", "level": "hard", "cells": "1e1fe7fbff80649805fe7f878" },
+    {
+      "id": "watering-can",
+      "title": "A watering can",
+      "level": "hard",
+      "cells": "001e088232fddfc7e1f07c000"
+    },
+    {
+      "id": "weight-lifter",
+      "title": "A weightlifter",
+      "level": "hard",
+      "cells": "807b72d0cc1e0300c0300c030"
+    },
+    {
+      "id": "cheese",
+      "title": "A piece of cheese",
+      "level": "hard",
+      "cells": "401b07e1ec399ec7e1c060100"
+    },
+    {
+      "id": "diamond-stone",
+      "title": "A diamond",
+      "level": "hard",
+      "cells": "3f14afff4b528fc3f0780c000"
+    },
+    {
+      "id": "dolphin",
+      "title": "A dolphin",
+      "level": "hard",
+      "cells": "200fc3f8ff7f9d060100e0000"
+    },
+    { "id": "home", "title": "A house", "level": "hard", "cells": "000301e0fc7f9fe731cc73000" },
+    { "id": "snail", "title": "A snail", "level": "hard", "cells": "00001009f3c3e6689b26ff800" },
+    {
+      "id": "music-note",
+      "title": "A musical note",
+      "level": "hard",
+      "cells": "0701c04010040103c0f03c0e0"
+    },
+    { "id": "yurt", "title": "A yurt", "level": "hard", "cells": "180c00c0101e1fefffcff3fcf" },
+    { "id": "bomb", "title": "A bomb", "level": "hard", "cells": "0c0781b1f0fe3f8fe3f87e0f0" },
+    { "id": "fire", "title": "A flame", "level": "hard", "cells": "040301c0785f1ee799e63f078" },
+    {
+      "id": "hanger",
+      "title": "A coat hanger",
+      "level": "hard",
+      "cells": "00030120180c03033186ffc00"
+    },
+    {
+      "id": "penguin",
+      "title": "A penguin",
+      "level": "hard",
+      "cells": "1e0783e0cc3f1ce61884330fc"
+    },
+    {
+      "id": "beach",
+      "title": "A beach umbrella",
+      "level": "hard",
+      "cells": "c03008407e3fc3c040100fcff"
+    },
+    { "id": "bird", "title": "A bird", "level": "hard", "cells": "00100601dc3f8fe3f1f8fc000" },
+    { "id": "flask", "title": "A flask", "level": "hard", "cells": "1e0781c0781a0bc67902409fe" },
+    {
+      "id": "microphone",
+      "title": "A microphone",
+      "level": "hard",
+      "cells": "0c0781e0781e1b6210780c030"
+    },
+    {
+      "id": "pine-tree",
+      "title": "A fir tree",
+      "level": "hard",
+      "cells": "080701e0783f0fc3f1fe1e030"
+    },
+    { "id": "rabbit", "title": "A rabbit", "level": "hard", "cells": "0c03c0380d3fdfe7d3f4fd8fa" },
+    {
+      "id": "candelabra",
+      "title": "A candelabra",
+      "level": "hard",
+      "cells": "08124491246d9243f02008078"
+    },
+    { "id": "flower", "title": "A flower", "level": "hard", "cells": "0c0fc330cc3f0786d9ce3f078" },
+    { "id": "owl", "title": "An owl", "level": "hard", "cells": "001ce7fbff8c6cd8c5ce1e030" },
+    {
+      "id": "soccer",
+      "title": "A football",
+      "level": "hard",
+      "cells": "1e1b64cb7be1ecd9e5ce73878"
+    },
+    {
+      "id": "airplane",
+      "title": "An aeroplane",
+      "level": "hard",
+      "cells": "00d077f87c0f07c3b1c421800"
+    },
+    {
+      "id": "fruit-cherries",
+      "title": "Cherries",
+      "level": "hard",
+      "cells": "0403c0f83e14848739d6778cc"
+    },
+    { "id": "nut", "title": "A nut", "level": "hard", "cells": "0c0fc7fb86e1b86e19fe3f030" },
+    {
+      "id": "pyramid",
+      "title": "A pyramid",
+      "level": "hard",
+      "cells": "0c0301e0cc211b67fb8773830"
+    },
+    {
+      "id": "spider-web",
+      "title": "A spider's web",
+      "level": "hard",
+      "cells": "000301e333ffd7a5e07833084"
+    },
+    { "id": "toilet", "title": "A toilet", "level": "hard", "cells": "0381605812049fe4088613078" },
+    {
+      "id": "horseshoe",
+      "title": "A horseshoe",
+      "level": "hard",
+      "cells": "619866190240b03e1d863f078"
+    },
+    { "id": "magnet", "title": "A magnet", "level": "hard", "cells": "c180040b06c1b86619ce3f078" },
+    { "id": "anchor", "title": "An anchor", "level": "hard", "cells": "0c0300c0780c220c892269878" },
+    {
+      "id": "flower-tulip",
+      "title": "A tulip",
+      "level": "hard",
+      "cells": "080fc3f0fc3f078619ce3f078"
+    },
+    { "id": "kite", "title": "A kite", "level": "hard", "cells": "040381f0fe3f87c1f1b834060" },
+    { "id": "candy", "title": "A sweet", "level": "hard", "cells": "0000e0d87a3f0fc5e1b070000" },
+    {
+      "id": "pretzel",
+      "title": "A pretzel",
+      "level": "hard",
+      "cells": "001cecce318c74b619ce1e000"
+    },
+    {
+      "id": "coach-lamp",
+      "title": "A lantern",
+      "level": "hard",
+      "cells": "060189fa42f0a668903c0e018"
+    },
+    {
+      "id": "globe-model",
+      "title": "A globe",
+      "level": "hard",
+      "cells": "090fe2298a22874630f0080f8"
+    },
+    { "id": "panda", "title": "A panda", "level": "hard", "cells": "003ffe1f035e9024c8841e000" },
+    {
+      "id": "ladybug",
+      "title": "A ladybird",
+      "level": "hard",
+      "cells": "210cc3f0fc739fe7f9fe3f078"
+    },
+    { "id": "hat-fedora", "title": "A hat", "level": "hard", "cells": "000cc3f0fc7f800c0fff3f000" },
+    {
+      "id": "power-plug",
+      "title": "A plug",
+      "level": "hard",
+      "cells": "120483f0fc3f0fc3f0780c030"
+    },
+    { "id": "cake", "title": "A cake", "level": "hard", "cells": "08020080307fa01925fe7f9fe" },
+    { "id": "rocket", "title": "A rocket", "level": "hard", "cells": "0c0781e048120781e0fc3f102" },
+    {
+      "id": "moon-waning-crescent",
+      "title": "A crescent moon",
+      "level": "hard",
+      "cells": "07070380e0380e0380e01c01c"
+    },
+    {
+      "id": "headphones",
+      "title": "Headphones",
+      "level": "hard",
+      "cells": "1e08440b0380703e1f87e1d86"
+    },
+    { "id": "sheep", "title": "A sheep", "level": "hard", "cells": "0c0fc7f9fe003872108412078" },
+    {
+      "id": "puzzle",
+      "title": "A jigsaw piece",
+      "level": "hard",
+      "cells": "18060ff3fcff0ff3fffce739c"
+    },
+    { "id": "wrench", "title": "A spanner", "level": "hard", "cells": "380709c3f0fc0f80700e01c02" },
+    {
+      "id": "egg-fried",
+      "title": "A fried egg",
+      "level": "hard",
+      "cells": "0e04461a7b9e6799e5017183c"
+    },
+    { "id": "knife", "title": "A knife", "level": "hard", "cells": "000030180e0783c1e0f864100" },
+    { "id": "sword", "title": "A sword", "level": "hard", "cells": "e0340e81d03a0760f01e05c03" },
+    { "id": "hammer", "title": "A hammer", "level": "hard", "cells": "0600c0381f0c86030180c0000" }
+  ],
+  "15": [
+    {
+      "id": "wall",
+      "title": "A brick wall",
+      "level": "easy",
+      "cells": "0000fff9fff3ffe7ffc0003dfffbfff7fe0001fbf3f7e7efcfdf80000"
+    },
+    {
+      "id": "pot",
+      "title": "A cooking pot",
+      "level": "easy",
+      "cells": "000000000007ffffffe7ff0ffe1ffc3ff87ff0ffe1ffc000000000000"
+    },
+    {
+      "id": "bowl",
+      "title": "A bowl",
+      "level": "easy",
+      "cells": "000000000000000fffffffffffffff7ffcfff87fc0000000000000000"
+    },
+    {
+      "id": "bucket",
+      "title": "A bucket",
+      "level": "easy",
+      "cells": "fffffffffffbffe7ffcfff9fff1ffc3ff87ff0ffe1ffc1ff03fe07fc0"
+    },
+    {
+      "id": "video",
+      "title": "A video camera",
+      "level": "easy",
+      "cells": "00000001ff87ff9fff7fffffffffffffffffffffdfff9000000000000"
+    },
+    {
+      "id": "sunglasses",
+      "title": "Sunglasses",
+      "level": "easy",
+      "cells": "0000000000000000001fdfffffff7ffefef8f80000000000000000000"
+    },
+    {
+      "id": "ceiling-light",
+      "title": "A ceiling lamp",
+      "level": "easy",
+      "cells": "01000200040008003803fe07fc1ffc3ff8fff9fff7fff000007000e00"
+    },
+    {
+      "id": "clover",
+      "title": "A four-leaf clover",
+      "level": "easy",
+      "cells": "0ee01fc03f807f0f7dff77ff5fbf7efd7ff77fdf787f00fe01fc03b80"
+    },
+    {
+      "id": "curtains",
+      "title": "Curtains",
+      "level": "easy",
+      "cells": "fffffffdfbf3f7e7c7cf8f9f1f3c1e783ce0398032002600cc0198030"
+    },
+    {
+      "id": "desk",
+      "title": "A desk",
+      "level": "easy",
+      "cells": "000000000007fff40fc81f903f207e40fc81f903f2062000000000000"
+    },
+    {
+      "id": "dresser",
+      "title": "A chest of drawers",
+      "level": "easy",
+      "cells": "0001fffff1fffff0001ffffffffffffffe0003ffffe3ffffec0180000"
+    },
+    {
+      "id": "email",
+      "title": "An envelope",
+      "level": "easy",
+      "cells": "0000fffbfffffffcfe7cf9fe4ffe3fffffffffffffffffffe00000000"
+    },
+    {
+      "id": "factory",
+      "title": "A factory",
+      "level": "easy",
+      "cells": "000c00180038007000f133fb77ffffffff008ffffffff8c47fffffff8"
+    },
+    {
+      "id": "fence",
+      "title": "A fence",
+      "level": "easy",
+      "cells": "000000000004949d6d7ffff5b5cb69d6d7ffff5b5c949000000000000"
+    },
+    {
+      "id": "gift",
+      "title": "A gift",
+      "level": "easy",
+      "cells": "00001dc06ec3ffefffffdfffbf80007efcfdf9fbf3f7e7efcfff80000"
+    },
+    {
+      "id": "movie",
+      "title": "A clapperboard",
+      "level": "easy",
+      "cells": "0000889f993f333fffffffffffffffffffffffffffffffffe00000000"
+    },
+    {
+      "id": "piano",
+      "title": "Piano keys",
+      "level": "easy",
+      "cells": "ffffbdee319c6338c6718ce319c6338c67100e201c4038807fffffff8"
+    },
+    {
+      "id": "popcorn",
+      "title": "Popcorn",
+      "level": "easy",
+      "cells": "ffffffff8e3f1c7e38fc71d8e339ce739ce739ce739ce739cfff9fff0"
+    },
+    {
+      "id": "table-furniture",
+      "title": "A table",
+      "level": "easy",
+      "cells": "000000000007ffffffee0398033ffe600cc0198033006000000000000"
+    },
+    {
+      "id": "boombox",
+      "title": "A boombox",
+      "level": "easy",
+      "cells": "000000000000ff83019ffffffff1c7dbb7b76f8e3ffff000000000000"
+    },
+    {
+      "id": "bus-double-decker",
+      "title": "A double-decker bus",
+      "level": "easy",
+      "cells": "00000003fffc4c98993fffe2647ffeffffffffbfbb416383800000000"
+    },
+    {
+      "id": "laptop",
+      "title": "A laptop",
+      "level": "easy",
+      "cells": "00000000ffe3ffe400c80190032006400c8019fff7fff000000000000"
+    },
+    {
+      "id": "cassette",
+      "title": "A cassette",
+      "level": "easy",
+      "cells": "00000001fff7fffffffffffa0be413ffffffffffff80f600c00000000"
+    },
+    {
+      "id": "gate",
+      "title": "A gate",
+      "level": "easy",
+      "cells": "000000000a00b6896d3adaffffeb6b96d3adaffffeb6b929200000000"
+    },
+    {
+      "id": "purse",
+      "title": "A handbag",
+      "level": "easy",
+      "cells": "00000f8011002200440fff9fff3ffeffffffffffffffffffffffc0000"
+    },
+    {
+      "id": "weight",
+      "title": "A weight",
+      "level": "easy",
+      "cells": "000007001b0022004407ff1fff3ffe7ffcfffbffffffffffffffc0000"
+    },
+    {
+      "id": "bench-back",
+      "title": "A bench",
+      "level": "easy",
+      "cells": "000000000003ffe7ffcfff8ffe0808fffffffd8033006000000000000"
+    },
+    {
+      "id": "bone",
+      "title": "A bone",
+      "level": "easy",
+      "cells": "000000000000000701de03ffffffffffffe03dc070000000000000000"
+    },
+    {
+      "id": "bow-tie",
+      "title": "A bow tie",
+      "level": "easy",
+      "cells": "000000000000000c007e03feeffddffbbfe03f0018000000000000000"
+    },
+    {
+      "id": "cake-layered",
+      "title": "A layered cake",
+      "level": "easy",
+      "cells": "010002000e001c0000002003f80ff81ff03fe1fff3ffe7ffcfffbfff8"
+    },
+    {
+      "id": "camera",
+      "title": "A camera",
+      "level": "easy",
+      "cells": "00001f81fff7ffffffff07fce7fbeff7dfe73fe0ffe3ffffffffc0000"
+    },
+    {
+      "id": "microwave",
+      "title": "A microwave oven",
+      "level": "easy",
+      "cells": "00000001fff7fff803701fe03fc07b80ff01fe00fffff7ffc00000000"
+    },
+    {
+      "id": "sofa",
+      "title": "A sofa",
+      "level": "easy",
+      "cells": "00000000fbe1f7c3ef8bdebfbfff7fe00ffffffffbffe600c00000000"
+    },
+    {
+      "id": "store",
+      "title": "A shop",
+      "level": "easy",
+      "cells": "0000fff80003ffe7ffdffffffffffffffec31906320c67f8cff180000"
+    },
+    {
+      "id": "bridge",
+      "title": "A bridge",
+      "level": "easy",
+      "cells": "000000000000000600ce039bfb35566aadfffd8030000000000000000"
+    },
+    {
+      "id": "cupcake",
+      "title": "A cupcake",
+      "level": "easy",
+      "cells": "038007000e00c983ef8fffbfffffff00000000eee0dd81bb032602480"
+    },
+    {
+      "id": "fridge",
+      "title": "A fridge",
+      "level": "easy",
+      "cells": "1ff07ff0efe1dfc3ff80000ffe1dfc33f877f0ffe1ffc3ff87ff02080"
+    },
+    {
+      "id": "medical-bag",
+      "title": "A first-aid kit",
+      "level": "easy",
+      "cells": "00000f8011006307ffcfff9fbf3f7ef83ff07ffbfff7ffffffffc0000"
+    },
+    {
+      "id": "monitor",
+      "title": "A screen",
+      "level": "easy",
+      "cells": "0001fffe000c00180030006000c00180030007fffbffe03800f800000"
+    },
+    {
+      "id": "muffin",
+      "title": "A muffin",
+      "level": "easy",
+      "cells": "03800f807fc1ffc3ff8fffbfffffff00000000eee0dd81bb032602480"
+    },
+    {
+      "id": "hamburger",
+      "title": "A hamburger",
+      "level": "easy",
+      "cells": "00001fc0ffe3ffe7ffc00000007fcffffefff80003ffe7ffcfff80000"
+    },
+    {
+      "id": "toolbox",
+      "title": "A toolbox",
+      "level": "easy",
+      "cells": "00000f803f804107ffdffffffff7f7efce0003ffffffffffe00000000"
+    },
+    {
+      "id": "truck",
+      "title": "A lorry",
+      "level": "easy",
+      "cells": "00000003ff87ff0ffe1fffbff97fffffffffffbfbb416383800000000"
+    },
+    {
+      "id": "fireplace",
+      "title": "A fireplace",
+      "level": "easy",
+      "cells": "fffffffffff9ffc7ff8fff1c06388c7398efb1dd639cc0001fffffff8"
+    },
+    {
+      "id": "sofa-single",
+      "title": "An armchair",
+      "level": "easy",
+      "cells": "00001fc0ffe1ffc3ff8bfebbfbf7f7e00ffffffffffff600800000000"
+    },
+    {
+      "id": "typewriter",
+      "title": "A typewriter",
+      "level": "easy",
+      "cells": "1ff03fe060c0c381ff03fe1fff0000783cfffbfffffffc927fffdfff0"
+    },
+    {
+      "id": "room-service",
+      "title": "A serving dome",
+      "level": "easy",
+      "cells": "0000000004001c007c03fe0ffe1ffc7ffcfff80007ffffffe00000000"
+    },
+    {
+      "id": "submarine",
+      "title": "A submarine",
+      "level": "easy",
+      "cells": "00000003ffffbef00000040008003000e08ff9fffffff7ffe0ff80000"
+    },
+    {
+      "id": "anvil",
+      "title": "An anvil",
+      "level": "easy",
+      "cells": "000000001fffbff77fe6ff00fc01f803f00ff07ff0ffe1ffc00000000"
+    },
+    {
+      "id": "bread-slice",
+      "title": "A slice of bread",
+      "level": "easy",
+      "cells": "0fe07ff1fff3ffefffffffffffffff7ffce3f1c7e38fc7ff8fff1ffe0"
+    },
+    {
+      "id": "caravan",
+      "title": "A caravan",
+      "level": "easy",
+      "cells": "00000001ffe7ffcc3098613ffe7ffcfffdfffc66007800e0000000000"
+    },
+    {
+      "id": "coffee",
+      "title": "A cup of coffee",
+      "level": "easy",
+      "cells": "0000fffdffdbffb7ffefffdffc3ff83ff07fe07f800000001fff00000"
+    },
+    {
+      "id": "curling",
+      "title": "A curling stone",
+      "level": "easy",
+      "cells": "038007c000c1ffc3ff80000ffe3ffeffffffffffffffffffefff8ffe0"
+    },
+    {
+      "id": "garage",
+      "title": "A garage",
+      "level": "easy",
+      "cells": "01000f807fc3ffefffdfffb0036ff6dfed801b7fb6ff6c00dbfdb7fb0"
+    },
+    {
+      "id": "ufo",
+      "title": "A flying saucer",
+      "level": "easy",
+      "cells": "00000000000008007c00f803f83ffefffffffdfff03e0000000000000"
+    },
+    {
+      "id": "bottle-wine",
+      "title": "A wine bottle",
+      "level": "easy",
+      "cells": "01000200040008003800f801f003e007c00f801f003e007c00f801f00"
+    },
+    {
+      "id": "calculator",
+      "title": "A calculator",
+      "level": "easy",
+      "cells": "1ff06030c06180c3ff87ff0db61ffc3ff86db0ffe1ffc36d87ff07fc0"
+    },
+    {
+      "id": "toaster",
+      "title": "A toaster",
+      "level": "easy",
+      "cells": "000000003f80ff80000fff9fff7fe77fc4ffd9fff3ffe7ffc00000000"
+    },
+    {
+      "id": "water-well",
+      "title": "A well",
+      "level": "easy",
+      "cells": "3ff8fff9fff7fff33986230c0619cc33986733fffffff7ff8fff1ffe0"
+    },
+    {
+      "id": "bathtub",
+      "title": "A bathtub",
+      "level": "easy",
+      "cells": "003800f06121c04380800106021e04ffffffffffffffffffffffdfff0"
+    },
+    {
+      "id": "cat",
+      "title": "A cat",
+      "level": "easy",
+      "cells": "00000000e0e1e3c3ff87ff0ffe1ddc7ffcfdf9fbf1ffc0fe000000000"
+    },
+    {
+      "id": "desktop-classic",
+      "title": "A computer",
+      "level": "easy",
+      "cells": "3ff8c01180230046008c0118023ffc3ff80003ffffc03f73ffffffff8"
+    },
+    {
+      "id": "halloween",
+      "title": "A pumpkin lantern",
+      "level": "easy",
+      "cells": "00c0038004009c87ffcfffbffffddfffffffffd27fdbf7ffcfff84440"
+    },
+    {
+      "id": "mouse",
+      "title": "A computer mouse",
+      "level": "easy",
+      "cells": "06c01dc07bc1f7c3ef800000001ffc3ff87ff0ffe1ffc1ff01fc01f00"
+    },
+    {
+      "id": "tooth",
+      "title": "A tooth",
+      "level": "easy",
+      "cells": "3c78fffbffffffffffffffffffbffe7ffc7ff0fbe1f7c1ef03de03180"
+    },
+    {
+      "id": "trumpet",
+      "title": "A trumpet",
+      "level": "easy",
+      "cells": "0000000000000010002150ffffffffaffe55acff887e0000000000000"
+    },
+    {
+      "id": "van-passenger",
+      "title": "A van",
+      "level": "easy",
+      "cells": "000000000007ff888c9999bfffffffffffdfdda0b1c1c000000000000"
+    },
+    {
+      "id": "bank",
+      "title": "A bank",
+      "level": "easy",
+      "cells": "01000f807fc3ffe7ffc0000c4619cc33986730ce600000000fff9fff0"
+    },
+    {
+      "id": "bed",
+      "title": "A bed",
+      "level": "easy",
+      "cells": "0000000200040009dfd7bfef7fccffc3fffffffffc001800200000000"
+    },
+    {
+      "id": "bunk-bed",
+      "title": "A bunk bed",
+      "level": "easy",
+      "cells": "900177faeffcdffffffffff001cc01bbff77fe4ffffffffff800e0008"
+    },
+    {
+      "id": "flag",
+      "title": "A flag",
+      "level": "easy",
+      "cells": "7f80ff01fff3ffe7ffcfff9fff3ffe7ffcc1f983f30006000c0018000"
+    },
+    {
+      "id": "basket",
+      "title": "A basket",
+      "level": "easy",
+      "cells": "000002000e00360044018c3ffffffffffef8f9f1f3ffe3ff87ff00000"
+    },
+    {
+      "id": "bulldozer",
+      "title": "A bulldozer",
+      "level": "easy",
+      "cells": "00000001e003c00490092033f07ff8fff00021fe67fecff9e00000000"
+    },
+    {
+      "id": "butterfly",
+      "title": "A butterfly",
+      "level": "easy",
+      "cells": "00000d800e01ebc7d7dfaffb5bf6b7fd7efaf9f5e1ebc3d783ae00000"
+    },
+    {
+      "id": "chess-pawn",
+      "title": "A chess pawn",
+      "level": "easy",
+      "cells": "03800f801f001c003800f800e001c007c00f801f003e000000000ffe0"
+    },
+    {
+      "id": "lipstick",
+      "title": "A lipstick",
+      "level": "easy",
+      "cells": "010007000e003c007c00f800e003e007c00f801f003e007c00f801f00"
+    },
+    {
+      "id": "mushroom",
+      "title": "A mushroom",
+      "level": "easy",
+      "cells": "07c03fe0f1e3e3e7ffd8f8f1f1fffffffe00001f003e00fe01fc01f00"
+    },
+    {
+      "id": "taxi",
+      "title": "A taxi",
+      "level": "easy",
+      "cells": "07c00f80ffe30064004800b001ffffffff9fcf3f9ffffffffc01f0018"
+    },
+    {
+      "id": "tea",
+      "title": "A cup of tea",
+      "level": "easy",
+      "cells": "f7fdefffcfdf0fbc1ff83fb07c7ff8fff1ffc1ff81fc00001fff3ffe0"
+    },
+    {
+      "id": "tshirt-crew",
+      "title": "A T-shirt",
+      "level": "easy",
+      "cells": "000010407bc1ffc7ffdfffffffbffe0fe01fc03f807f00fe01fc00000"
+    },
+    {
+      "id": "wardrobe",
+      "title": "A wardrobe",
+      "level": "easy",
+      "cells": "3ef8fdf1fbe3f7c7ef8fdf1cae395c7ef8fdf1fbe3f7c7ef87df060c0"
+    },
+    {
+      "id": "ambulance",
+      "title": "An ambulance",
+      "level": "easy",
+      "cells": "00000003ff87df0fbe1c1fb8397dfffbffffffbfbb416383800000000"
+    },
+    {
+      "id": "bell",
+      "title": "A bell",
+      "level": "easy",
+      "cells": "038007003f80ff81ff03fe0ffc1ff83ff07fe0ffc1ffc7ffc00000e00"
+    },
+    {
+      "id": "cupboard",
+      "title": "A cupboard",
+      "level": "easy",
+      "cells": "1ff06030c06180c3ff86030c061ffc3ff87ff0cee19dc3ff87ff02080"
+    },
+    {
+      "id": "floppy",
+      "title": "A floppy disk",
+      "level": "easy",
+      "cells": "6009c39b873f0e7e1cfe03fffff80fe00f801f003e007c00ffffdfff0"
+    },
+    {
+      "id": "gas-cylinder",
+      "title": "A gas cylinder",
+      "level": "easy",
+      "cells": "07c007000e003e007c01f803f007e00fc01f803f007e00fc01f801f00"
+    },
+    {
+      "id": "glass-cocktail",
+      "title": "A cocktail glass",
+      "level": "easy",
+      "cells": "fffffffd8031ffc1ff01fc01f001c001000200040008001003fe0ffc0"
+    },
+    {
+      "id": "hockey-sticks",
+      "title": "Hockey sticks",
+      "level": "easy",
+      "cells": "000018c0318077006c00f800e001c003800300ffe5f7dbefa00000000"
+    },
+    {
+      "id": "pillar",
+      "title": "A column",
+      "level": "easy",
+      "cells": "7ffc00007fc0ff8092012402480490092012402480490092012402480"
+    },
+    {
+      "id": "rv-truck",
+      "title": "A camper van",
+      "level": "easy",
+      "cells": "00000003ffe7ffefffd8dfa1997f3ffe7ffdff9fb9216183800000000"
+    },
+    {
+      "id": "speaker",
+      "title": "A loudspeaker",
+      "level": "easy",
+      "cells": "1ff07ff0f1e1e3c3ff87ff0f1e1c1c33986fb0df619cc38387ff07fc0"
+    },
+    {
+      "id": "stamper",
+      "title": "A rubber stamp",
+      "level": "easy",
+      "cells": "03800f801f003e0038007000e001c03ff8fff9fff3ffe00003fe0ffc0"
+    },
+    {
+      "id": "bullhorn",
+      "title": "A megaphone",
+      "level": "easy",
+      "cells": "0000002000c0078fff5ffefffdfffbfff7ffe8f3c1c38381070000000"
+    },
+    {
+      "id": "cellphone",
+      "title": "A mobile phone",
+      "level": "easy",
+      "cells": "1ff03fe07fc08081010202040408081010202040408081ff03fe07fc0"
+    },
+    {
+      "id": "door",
+      "title": "A door",
+      "level": "easy",
+      "cells": "1ff07fe0c04180830106020c04186830106020c04180830107fe0ffc0"
+    },
+    {
+      "id": "filter",
+      "title": "A funnel",
+      "level": "easy",
+      "cells": "7ffcfff8ffe0ff81ff01fc01f001c0038007000e001c0038007000600"
+    },
+    {
+      "id": "fishbowl",
+      "title": "A fishbowl",
+      "level": "easy",
+      "cells": "0000fff8c0630067c7dffffffffffff81ff03de073ffe3ff83fe00000"
+    },
+    {
+      "id": "ladder",
+      "title": "A ladder",
+      "level": "easy",
+      "cells": "04400f801f0022004400f80110022004400f80110022007c00f801100"
+    },
+    {
+      "id": "mortar-pestle",
+      "title": "A mortar and pestle",
+      "level": "easy",
+      "cells": "0018003000c3ffe7ffcfff9fff1ffc3ff87ff0ffe3ffe7ffcfff9fff0"
+    },
+    {
+      "id": "sail-boat",
+      "title": "A sailboat",
+      "level": "easy",
+      "cells": "008005800b803780ef83df07be1f7e3ef80001fff1f7c00007771fff0"
+    },
+    {
+      "id": "television-classic",
+      "title": "A television",
+      "level": "easy",
+      "cells": "0000104031803e0ffff803e007c00f801b003e007c00fc01ffffc0000"
+    },
+    {
+      "id": "traffic-cone",
+      "title": "A traffic cone",
+      "level": "easy",
+      "cells": "010007000e0000000000f801f003e0000000003f807f01ff0fff9fff0"
+    },
+    {
+      "id": "traffic-light",
+      "title": "A traffic light",
+      "level": "easy",
+      "cells": "1ff03fe1f1f3e3e3c783fe1f1f3e3e3c783fe1f1f3e3e3c783fe07fc0"
+    },
+    {
+      "id": "weight-lifter",
+      "title": "A weightlifter",
+      "level": "easy",
+      "cells": "4004fff90010dd81bb018c01f003e007c00f801f003e006c00d801b00"
+    },
+    {
+      "id": "chess-king",
+      "title": "A chess king",
+      "level": "easy",
+      "cells": "010002001f803f001000200e4e3ffe7ffcfff9fff1ffc00007ff0ffe0"
+    },
+    {
+      "id": "hard-hat",
+      "title": "A hard hat",
+      "level": "easy",
+      "cells": "0000000000003e007c02720ce63dde783dfffffff8ff8000000000000"
+    },
+    {
+      "id": "koala",
+      "title": "A koala",
+      "level": "easy",
+      "cells": "00006031e0f6ffbcfe7bfef7fdbffe32983de07bc0f780fe007000000"
+    },
+    {
+      "id": "pumpkin",
+      "title": "A pumpkin",
+      "level": "easy",
+      "cells": "00c0038004009c87ffcfffbffffffffffffffffffffff7ffcfff84440"
+    },
+    {
+      "id": "washing-machine",
+      "title": "A washing machine",
+      "level": "easy",
+      "cells": "3ff8fff1a7e3ffc7ff8f071c06302460c8c3918f239cc7838fff0ffe0"
+    },
+    {
+      "id": "barn",
+      "title": "A barn",
+      "level": "easy",
+      "cells": "01000f807fc3ffefffff07fe0ffffffc7ff8ffda7f9cff39fe9bfe1f8"
+    },
+    {
+      "id": "elephant",
+      "title": "An elephant",
+      "level": "easy",
+      "cells": "00000000ff83ff8fff1ffe3ffc7ff8fff1ffef87ff0efe1cc00000000"
+    },
+    {
+      "id": "flashlight",
+      "title": "A torch",
+      "level": "easy",
+      "cells": "1ff000007fc07f00fe00f8000003e006c00d801f003e007c00f801f00"
+    },
+    {
+      "id": "printer",
+      "title": "A printer",
+      "level": "easy",
+      "cells": "00003fe07fc0ff83ff9ffffffdffffffffe07fc0f881818303fe00000"
+    },
+    {
+      "id": "bottle-soda",
+      "title": "A bottle",
+      "level": "easy",
+      "cells": "038007000400080038007001f003e007c00f801f003e007c00f800e00"
+    },
+    {
+      "id": "ferry",
+      "title": "A ferry",
+      "level": "easy",
+      "cells": "07c00f80ffe180c20084f90ffe3ffe7ffcfff9fff1bec00003de1fff0"
+    },
+    {
+      "id": "heart",
+      "title": "A heart",
+      "level": "easy",
+      "cells": "00007df1fff7ffffffffffffffbffe7ffc7ff07fc07f007c002000000"
+    },
+    {
+      "id": "ladybug",
+      "title": "A ladybird",
+      "level": "easy",
+      "cells": "183030603f807f01ff07ff00003f7e7efcfdf9fbf1f7c3ef83de01b00"
+    },
+    {
+      "id": "lamp",
+      "title": "A table lamp",
+      "level": "easy",
+      "cells": "0fe01fc03f80ff81ff03fe0ffe1ffc3ff80000040008001003fe07fc0"
+    },
+    {
+      "id": "radio-handheld",
+      "title": "A walkie-talkie",
+      "level": "easy",
+      "cells": "0c00180030006000fe018c031806300fe01fc03f807f00fe01fc01f00"
+    },
+    {
+      "id": "shopping",
+      "title": "A shopping bag",
+      "level": "easy",
+      "cells": "03800d8031806307ffcefb9ce73c1e7efcfff9fff3ffe7ffcfff9fff0"
+    },
+    {
+      "id": "sprout",
+      "title": "A seedling",
+      "level": "easy",
+      "cells": "000000f8e3f1efe3fbc777075c00800100020004003e07ffdfffc0000"
+    },
+    {
+      "id": "teddy-bear",
+      "title": "A teddy bear",
+      "level": "easy",
+      "cells": "1ff07ff0ffe0ff81d701ac03180ff8ffffffffdf791c427c87ff071c0"
+    },
+    {
+      "id": "weather-sunny",
+      "title": "The sun",
+      "level": "easy",
+      "cells": "01000700000000067cc5dd031804100c605dd19f30000000007000400"
+    },
+    {
+      "id": "beer",
+      "title": "A glass of beer",
+      "level": "medium",
+      "cells": "3ff86030c061b0c37f86ff05fc0bf817f02fe05fc0ff81ff03fe07fc0"
+    },
+    {
+      "id": "church",
+      "title": "A church",
+      "level": "medium",
+      "cells": "010007001f0008003801fc07fc0f783ef9fffffffff7ffc7ff8fff1f8"
+    },
+    {
+      "id": "cup",
+      "title": "A cup",
+      "level": "medium",
+      "cells": "7ffcc01980330067ffcfff9fff1ffc3ff87ff0ffe1ffc3ff87ff07fc0"
+    },
+    {
+      "id": "grave-stone",
+      "title": "A gravestone",
+      "level": "medium",
+      "cells": "0fe03fe07fc1ffc38387070ffe1e3c3c787ff0ffe1c1c03c03ff1fff0"
+    },
+    {
+      "id": "kettlebell",
+      "title": "A kettlebell",
+      "level": "medium",
+      "cells": "0fe03fe060c0c1818303fe07fc0ff83ff87ff0ffe1ffc3ff83fe03f80"
+    },
+    {
+      "id": "podium-gold",
+      "title": "A winners' podium",
+      "level": "medium",
+      "cells": "000002001f001c0028000001f003e007de0fbc1f4fbe9d7d3efbfdf78"
+    },
+    {
+      "id": "stadium",
+      "title": "A stadium",
+      "level": "medium",
+      "cells": "0100831184380043ff9f07fc07ffffffffffffffffc1ff83ff07ce0e0"
+    },
+    {
+      "id": "thermometer",
+      "title": "A thermometer",
+      "level": "medium",
+      "cells": "03800f801b0036006c00f801f003e007c01fc03f807f00fe01fc00e00"
+    },
+    {
+      "id": "trash-can",
+      "title": "A dustbin",
+      "level": "medium",
+      "cells": "07c0fff9fff1ffc3bb87270e4e1c9c39387270e4e1ddc3ff87ff0ffe0"
+    },
+    {
+      "id": "wizard-hat",
+      "title": "A wizard's hat",
+      "level": "medium",
+      "cells": "018007c00e001c006c00f801f807b00fe021e06740ff83ff8fff9fff0"
+    },
+    {
+      "id": "castle",
+      "title": "A castle",
+      "level": "medium",
+      "cells": "0018003c00600080030007001f0036006d24fbfff7ffef3fde7fbcff0"
+    },
+    {
+      "id": "chess-rook",
+      "title": "A chess rook",
+      "level": "medium",
+      "cells": "36d86db0ffe1ffc1ff01fc03f807f00fe01fc03f807f000007ff0ffe0"
+    },
+    {
+      "id": "fish",
+      "title": "A fish",
+      "level": "medium",
+      "cells": "000000000e001f003f09ff9fffbff77ffe9ff80fc0060008000000000"
+    },
+    {
+      "id": "flash",
+      "title": "A lightning bolt",
+      "level": "medium",
+      "cells": "0fe01f803f007e00f801f003f807e003c007000e00180020004000000"
+    },
+    {
+      "id": "hospital-building",
+      "title": "A hospital",
+      "level": "medium",
+      "cells": "0fe01fc02487c1ff93ff27ffffe6338c4798cffffe6338c47f8fff1f8"
+    },
+    {
+      "id": "moped",
+      "title": "A moped",
+      "level": "medium",
+      "cells": "0000000001c1e3c00187831f067e18fc6dffbdb059e0f180c00000000"
+    },
+    {
+      "id": "motorbike",
+      "title": "A motorbike",
+      "level": "medium",
+      "cells": "0000000000003c000c000e1fff67f3dfc7bd8f319be3e000000000000"
+    },
+    {
+      "id": "robot",
+      "title": "A robot",
+      "level": "medium",
+      "cells": "000007000e000800fe03fe0ffe1ffc77ddc71f8e3fbef7ffcfff80000"
+    },
+    {
+      "id": "rollerblade",
+      "title": "An inline skate",
+      "level": "medium",
+      "cells": "7e00fc01f003f007f00ff01ffc3ffc7ffcfff9fff1084739ce739ce70"
+    },
+    {
+      "id": "shoe-cleat",
+      "title": "A football boot",
+      "level": "medium",
+      "cells": "000000000000030003e01fc15fbdfffffffffdfffb514000000000000"
+    },
+    {
+      "id": "skate",
+      "title": "An ice skate",
+      "level": "medium",
+      "cells": "0000f801f003e007800fc01ff03ff07ff0ffe1ffc3ffb1045fff80000"
+    },
+    {
+      "id": "alarm-light",
+      "title": "A warning light",
+      "level": "medium",
+      "cells": "01000200c061bec0fe01fc07fc6ffb1ff03fe07fc0ff81ff00000ffe0"
+    },
+    {
+      "id": "balloon",
+      "title": "A balloon",
+      "level": "medium",
+      "cells": "03800f803f807f00fe01fc01f001c0038002000400080010000000000"
+    },
+    {
+      "id": "car-convertible",
+      "title": "A convertible",
+      "level": "medium",
+      "cells": "00000000000000000200323fffffffffff9fcca0a0808000000000000"
+    },
+    {
+      "id": "crown",
+      "title": "A crown",
+      "level": "medium",
+      "cells": "000002020e0e1c3e7cefff9fff3ffe7ffcfff8ffe00003ff87ff00000"
+    },
+    {
+      "id": "football-helmet",
+      "title": "A football helmet",
+      "level": "medium",
+      "cells": "000007e03fe0ffe1ffe7ffcfff8fff0f3ffefffff2bf873c1e0000000"
+    },
+    {
+      "id": "lava-lamp",
+      "title": "A lava lamp",
+      "level": "medium",
+      "cells": "038007001f003e007c00c801f003e00ce019c03f8000007c00f801f00"
+    },
+    {
+      "id": "lock",
+      "title": "A padlock",
+      "level": "medium",
+      "cells": "03800d80318041008207ff0ffe1ffc3ff878f0f1e1ffc3ff87ff0ffe0"
+    },
+    {
+      "id": "ornament",
+      "title": "A bauble",
+      "level": "medium",
+      "cells": "03800f801b003e00fe038e07fc1ffc33787370f361ffc18301dc01f00"
+    },
+    {
+      "id": "power-plug",
+      "title": "A plug",
+      "level": "medium",
+      "cells": "0c6018c031807f01ff07fe0ffc1ff83ff07fe07fc07f007c00f801f00"
+    },
+    {
+      "id": "town-hall",
+      "title": "A town hall",
+      "level": "medium",
+      "cells": "01c0020004001c00fe01dc3fffe6338c4798cffffe6338c47f8fff1f8"
+    },
+    {
+      "id": "chef-hat",
+      "title": "A chef's hat",
+      "level": "medium",
+      "cells": "03800f80ffe3ffe7ffcfff9fff1f7c1ab035606ac0ff81ff000007fc0"
+    },
+    {
+      "id": "coffin",
+      "title": "A coffin",
+      "level": "medium",
+      "cells": "0fe01fc07fc0f783c7870707bc0f781ef03de07fc07f00fe01fc03f80"
+    },
+    {
+      "id": "binoculars",
+      "title": "Binoculars",
+      "level": "medium",
+      "cells": "1c7018c075c1ebc3d787af0f5e3ebe7c7cf079e0f3c1e783cf079e0f0"
+    },
+    {
+      "id": "bus-school",
+      "title": "A school bus",
+      "level": "medium",
+      "cells": "000000000003ff099911323fffffffffff9fcca0a0808000000000000"
+    },
+    {
+      "id": "cards-club",
+      "title": "A club",
+      "level": "medium",
+      "cells": "03800f803f807f007c00f80ffe3ffe7ffcfff9fff1ffc010007000e00"
+    },
+    {
+      "id": "fleur-de-lis",
+      "title": "A fleur-de-lis",
+      "level": "medium",
+      "cells": "010007001f003e007c00f81eef3dde7ffcca983f807f0038007000400"
+    },
+    {
+      "id": "greenhouse",
+      "title": "A greenhouse",
+      "level": "medium",
+      "cells": "01000f803b80e387ffcfff931b26367c7cf8f931b26364c6cfff9fff0"
+    },
+    {
+      "id": "noodles",
+      "title": "A bowl of noodles",
+      "level": "medium",
+      "cells": "001e7f009001fff240048009007ffffffffffdfff3ffe3ff81fc03f00"
+    },
+    {
+      "id": "piggy-bank",
+      "title": "A piggy bank",
+      "level": "medium",
+      "cells": "002001e0ffc3ff8f8fff1ffff7fffffffffffdffe3ffc7ff07be0f380"
+    },
+    {
+      "id": "tie",
+      "title": "A tie",
+      "level": "medium",
+      "cells": "1ff01f801f001c003800f801f003e00fe01fc03f807f007c007000400"
+    },
+    {
+      "id": "violin",
+      "title": "A violin",
+      "level": "medium",
+      "cells": "038007000f005f01bf037e07fc03e007c01fc07fc0f781ef01fc01f00"
+    },
+    {
+      "id": "cabin-a-frame",
+      "title": "A cabin",
+      "level": "medium",
+      "cells": "010002000e001c007c00d8011007f00fe03de07bc1b6c36d8fff9fff0"
+    },
+    {
+      "id": "candle",
+      "title": "A candle",
+      "level": "medium",
+      "cells": "018007800f001e002c0070000003e007c00f801f013e067c07ff0ffe0"
+    },
+    {
+      "id": "emoticon-happy",
+      "title": "A smiling face",
+      "level": "medium",
+      "cells": "07c03fe0ffe3ffe7ffde73fdf7fffffffff77de0f3ffe3ff83fe01f00"
+    },
+    {
+      "id": "mosque",
+      "title": "A mosque",
+      "level": "medium",
+      "cells": "000002001e027f2cfe79fcd3f92ffa5ff4fff9fbf3e3e7c7cf8f80000"
+    },
+    {
+      "id": "pig",
+      "title": "A pig",
+      "level": "medium",
+      "cells": "7c7dfffd8e31ffc3ff8f779e4f3ffe7c7cf079c071b6c30183fe01f00"
+    },
+    {
+      "id": "bus-side",
+      "title": "A bus",
+      "level": "medium",
+      "cells": "000000000003ffe999b1327ffcfffdffff9fcca0a0808000000000000"
+    },
+    {
+      "id": "car-pickup",
+      "title": "A pickup truck",
+      "level": "medium",
+      "cells": "0000000000000e003200423fffffffffff9fcca0a0808000000000000"
+    },
+    {
+      "id": "fire-extinguisher",
+      "title": "A fire extinguisher",
+      "level": "medium",
+      "cells": "00c007e03b00c6013f007e00fc01f803f007e00fc01f803f007e00fc0"
+    },
+    {
+      "id": "fountain",
+      "title": "A fountain",
+      "level": "medium",
+      "cells": "3c78fffb0e1e7f31ff002000400ff81ff01fc01f001c00381fffdfff0"
+    },
+    {
+      "id": "gas-station",
+      "title": "A petrol pump",
+      "level": "medium",
+      "cells": "7f00ff6106620ce41b48369fe73fe27fe4ff49fe93fd27fa4ff69fe70"
+    },
+    {
+      "id": "jellyfish",
+      "title": "A jellyfish",
+      "level": "medium",
+      "cells": "07c03fe0dfe17fc7ffcfff9fff3ffe1ff03561eaf194c0a803de03b80"
+    },
+    {
+      "id": "lightbulb",
+      "title": "A light bulb",
+      "level": "medium",
+      "cells": "07c01fc07fc0ff83ff87ff0ffe0ff81ff01fc03f003e000000f801f00"
+    },
+    {
+      "id": "magnet",
+      "title": "A magnet",
+      "level": "medium",
+      "cells": "701ce0380000000701ce039c07380e701ce039e0f1e3c3ff83fe01f00"
+    },
+    {
+      "id": "medal",
+      "title": "A medal",
+      "level": "medium",
+      "cells": "3ff87ff07fc07f007c01fc07fc0f783ef87070f1e0e381ff01fc01f00"
+    },
+    {
+      "id": "peanut",
+      "title": "A peanut",
+      "level": "medium",
+      "cells": "03800fc03d807b00fe01fc01f003e00fe01ec07fc0ef80fe01fc00e00"
+    },
+    {
+      "id": "phone-classic",
+      "title": "A telephone",
+      "level": "medium",
+      "cells": "000000007fc3c1efabfe73d9f306301bb07770eee1e3c3ff800000000"
+    },
+    {
+      "id": "snake",
+      "title": "A snake",
+      "level": "medium",
+      "cells": "03c08dc0ff823f803f000e001c00380ff83ff07fe1ffe3ffefffffff0"
+    },
+    {
+      "id": "car-limousine",
+      "title": "A limousine",
+      "level": "medium",
+      "cells": "000000000007fe063218421fffffff7fffffcc00a0008000000000000"
+    },
+    {
+      "id": "cards-spade",
+      "title": "A spade",
+      "level": "medium",
+      "cells": "010007000e003e00fe03fe0ffe1ffc3ff87ff0ffe0ff8018007000e00"
+    },
+    {
+      "id": "coffee-maker",
+      "title": "A coffee maker",
+      "level": "medium",
+      "cells": "3ff8dfe1bfc33f86000c10180037f86ff0dfe1bfc33f867e0fff0ffe0"
+    },
+    {
+      "id": "fruit-pear",
+      "title": "A pear",
+      "level": "medium",
+      "cells": "0200020004003e007c01fc03f807f01ff03fe07fc0ff81ff01fc01f00"
+    },
+    {
+      "id": "iron",
+      "title": "An iron",
+      "level": "medium",
+      "cells": "0000000000000030fec18d000a3ff4ffe9fff3ffc7ff0000000000000"
+    },
+    {
+      "id": "leaf-maple",
+      "title": "A maple leaf",
+      "level": "medium",
+      "cells": "000002000e003e017d1fffdfff3ffe7ffc7ff03f807f0010002000000"
+    },
+    {
+      "id": "nut",
+      "title": "A nut",
+      "level": "medium",
+      "cells": "03800f807fc3ffe783ce039c07380e701ce039e0f3ffe1ff00f800e00"
+    },
+    {
+      "id": "pin",
+      "title": "A drawing pin",
+      "level": "medium",
+      "cells": "0fe01fc03f007e00fc01f803f007f01fe03fe00e00080010002000400"
+    },
+    {
+      "id": "roller-skate",
+      "title": "A roller skate",
+      "level": "medium",
+      "cells": "7e00fc01f003f007f00ff01ffc3ffc7ffcfff9fff08083c7878f060c0"
+    },
+    {
+      "id": "scale-balance",
+      "title": "A pair of scales",
+      "level": "medium",
+      "cells": "01000701fbf1bec3398e239c476c9ad937f27dc4700800101fffffff8"
+    },
+    {
+      "id": "silverware-fork-knife",
+      "title": "A knife and fork",
+      "level": "medium",
+      "cells": "490c9239247249e493cfe79fcf1f1e1c3c10182030406080c10182030"
+    },
+    {
+      "id": "snowflake",
+      "title": "A snowflake",
+      "level": "medium",
+      "cells": "028007000401084739cfff831806300c60fff9ce71084010007000a00"
+    },
+    {
+      "id": "stool",
+      "title": "A stool",
+      "level": "medium",
+      "cells": "1ff07ff0ffe3ffc1ff0326064c0c981ff03fe0c46188c311842108420"
+    },
+    {
+      "id": "trophy",
+      "title": "A trophy",
+      "level": "medium",
+      "cells": "f01fbfee7fdcffb9ff73fef7fdffff1ff01fc03f8008001000f801f00"
+    },
+    {
+      "id": "car-side",
+      "title": "A car",
+      "level": "medium",
+      "cells": "000000000000fe013204463fffffffffff9fcca0a0808000000000000"
+    },
+    {
+      "id": "chess-knight",
+      "title": "A chess knight",
+      "level": "medium",
+      "cells": "01c007c01f807f00fe009c003800f003e00fc03f807f000007ff0ffe0"
+    },
+    {
+      "id": "clock",
+      "title": "A clock",
+      "level": "medium",
+      "cells": "07c03fe0ffe3ffe7efdfdfffbfff7ffe7fff3dfff3ffe3ff83fe01f00"
+    },
+    {
+      "id": "egg",
+      "title": "An egg",
+      "level": "medium",
+      "cells": "03800f803f807f01ff03fe0ffe1ffc3ff87ff0ffe1ffc1ff01fc01f00"
+    },
+    {
+      "id": "horse-human",
+      "title": "A rider",
+      "level": "medium",
+      "cells": "03000600007819f077eefffffdfffafffdffe1bfc2c181830306060c0"
+    },
+    {
+      "id": "shoe-heel",
+      "title": "A high-heeled shoe",
+      "level": "medium",
+      "cells": "000000000010007001e007c01f807f01fc3fd9ff37fc6000000000000"
+    },
+    {
+      "id": "umbrella",
+      "title": "An umbrella",
+      "level": "medium",
+      "cells": "07c03fe0ffe1ffc7ffcfff9fff008001000200040008009001e001800"
+    },
+    {
+      "id": "blender",
+      "title": "A blender",
+      "level": "medium",
+      "cells": "01c07ff0f06120c24187820784030806300fe01fc07bc0f781ff01fe0"
+    },
+    {
+      "id": "glass-mug",
+      "title": "A mug",
+      "level": "medium",
+      "cells": "0ffc18183023e046ff89ff13fe27fc4ff89ff1ffe1ffc0ff81ff83ff0"
+    },
+    {
+      "id": "horse",
+      "title": "A horse",
+      "level": "medium",
+      "cells": "0000007c00f803f7fffffe7ffc7ff86ff0b9e160c0c18183018600000"
+    },
+    {
+      "id": "rodent",
+      "title": "A mouse",
+      "level": "medium",
+      "cells": "00001c000801f007c0180031c06778def8fdf07be0ffe0ffe1ffc0000"
+    },
+    {
+      "id": "space-invaders",
+      "title": "A space invader",
+      "level": "medium",
+      "cells": "0000000040404100c603fe1df77fffffff3fe6404c8090ee000000000"
+    },
+    {
+      "id": "watering-can",
+      "title": "A watering can",
+      "level": "medium",
+      "cells": "00007801f806180c109871bff7bff87fe0ff81ff03fe07fc07f800000"
+    },
+    {
+      "id": "bag-suitcase",
+      "title": "A suitcase",
+      "level": "medium",
+      "cells": "07c00d801100ff83ff87df0cae195c32b86570cae195c3ff87ff02080"
+    },
+    {
+      "id": "carrot",
+      "title": "A carrot",
+      "level": "medium",
+      "cells": "01000ec01f001c007c01f803f003e007c007801f00380038007000e00"
+    },
+    {
+      "id": "chair-rolling",
+      "title": "An office chair",
+      "level": "medium",
+      "cells": "07c01fc03f807f00fe01fc33f9e7f300003fe07fc008003800d803180"
+    },
+    {
+      "id": "chandelier",
+      "title": "A chandelier",
+      "level": "medium",
+      "cells": "00000f800e00080010000000e039cef7dfe73d8030be81ff002000000"
+    },
+    {
+      "id": "oil-lamp",
+      "title": "An oil lamp",
+      "level": "medium",
+      "cells": "000000301c183817ffffffe7f84fe0ffc0ff807f007c007007f80ff00"
+    },
+    {
+      "id": "penguin",
+      "title": "A penguin",
+      "level": "medium",
+      "cells": "03801fc03f807f00ee018c07fc0ff83838f078e0e1c1c18303fe07fc0"
+    },
+    {
+      "id": "pine-tree",
+      "title": "A fir tree",
+      "level": "medium",
+      "cells": "010007001f007f007c01f807f81ff81ff03fe0ffe3ffe07c007000e00"
+    },
+    {
+      "id": "yurt",
+      "title": "A yurt",
+      "level": "medium",
+      "cells": "06001c007000780018000001f00ff83ff9ffffffffe3ffc7ff8fff1f8"
+    },
+    {
+      "id": "cow",
+      "title": "A cow",
+      "level": "medium",
+      "cells": "000018c031807f0ec6ef07860c0f7818301fc071c0c1818301fc00e00"
+    },
+    {
+      "id": "dump-truck",
+      "title": "A dump truck",
+      "level": "medium",
+      "cells": "000000000187ff8ffb8ff59fe9bfdf007efffd3f99414101000000000"
+    },
+    {
+      "id": "ghost",
+      "title": "A ghost",
+      "level": "medium",
+      "cells": "07c03fe0ffe1ffc7ffce239c473ffe7ffcfff9fff3ffe7ffc9dc81100"
+    },
+    {
+      "id": "glass-wine",
+      "title": "A wine glass",
+      "level": "medium",
+      "cells": "07c00d8031806300fe01fc03f807f0038002000400080010002001f00"
+    },
+    {
+      "id": "hanger",
+      "title": "A coat hanger",
+      "level": "medium",
+      "cells": "000000001f0036000c0038006001c007c018c0e0e380efffefff80000"
+    },
+    {
+      "id": "shield",
+      "title": "A shield",
+      "level": "medium",
+      "cells": "03801fc0ffe3ffe7ffcfff9fff3ffe3ff87ff0ffe0ff81ff00f800e00"
+    },
+    {
+      "id": "train",
+      "title": "A train",
+      "level": "medium",
+      "cells": "1ff07ff1fff3086610cc219fff3ffe7ffcfff99f333e63ff838e060c0"
+    },
+    {
+      "id": "water",
+      "title": "A drop of water",
+      "level": "medium",
+      "cells": "010007001f003e00fe01fc07fc0ff83ff87ff0ffe1ffc1ff01fc01f00"
+    },
+    {
+      "id": "cactus",
+      "title": "A cactus",
+      "level": "medium",
+      "cells": "038007000e001c003800720ce619cc339867e0ff80fc0078007000e00"
+    },
+    {
+      "id": "chess-queen",
+      "title": "A chess queen",
+      "level": "medium",
+      "cells": "03806730ce619cc1bb03fe07fc0ff80fe01fc03f807f000007ff0ffe0"
+    },
+    {
+      "id": "crane",
+      "title": "A crane",
+      "level": "medium",
+      "cells": "1c007ffc7030a041c0838105030e06550cba0bfe37fc0410082010400"
+    },
+    {
+      "id": "dolphin",
+      "title": "A dolphin",
+      "level": "medium",
+      "cells": "00007dc07fc07f41fec3ffcfff1f6038806000c001800f801f0000000"
+    },
+    {
+      "id": "cake",
+      "title": "A cake",
+      "level": "medium",
+      "cells": "010006000c0000003000701fff6003c007888dfff3ffc7ff8fff1ffe0"
+    },
+    {
+      "id": "cradle",
+      "title": "A cradle",
+      "level": "medium",
+      "cells": "3e00fc01f803f007ff8fff9fff3ffe7ffcfff831806303c783fe03f00"
+    },
+    {
+      "id": "fire-hydrant",
+      "title": "A fire hydrant",
+      "level": "medium",
+      "cells": "010007001f00ff800001f803f01e2c7c587db03f007e00fc01fc07fc0"
+    },
+    {
+      "id": "forklift",
+      "title": "A forklift",
+      "level": "medium",
+      "cells": "00003c007c40888109021204147828ffd1ffa37d44d2cf3de00000000"
+    },
+    {
+      "id": "fuel",
+      "title": "A jerrycan",
+      "level": "medium",
+      "cells": "7000f7f03c707061ffc3ff86790e061c1c39387070e0619e43ff83ff0"
+    },
+    {
+      "id": "racing-helmet",
+      "title": "A racing helmet",
+      "level": "medium",
+      "cells": "00000c007f01fe07f09f8f3f3f7e7efe01fe01fffbfff3ffe0ff80000"
+    },
+    {
+      "id": "snail",
+      "title": "A snail",
+      "level": "medium",
+      "cells": "0000003400300061f0ce3bd81fef3ec33d867b0cf319e7ffdfff80000"
+    },
+    {
+      "id": "tractor",
+      "title": "A tractor",
+      "level": "medium",
+      "cells": "00007f00fe0184030806180c303e7fecff8fff199f6127c3c00000000"
+    },
+    {
+      "id": "airballoon",
+      "title": "A hot-air balloon",
+      "level": "medium",
+      "cells": "03801fc05f41bec37d86fb0df61bec17d03fe03f801c007c00f800e00"
+    },
+    {
+      "id": "home",
+      "title": "A house",
+      "level": "medium",
+      "cells": "000002000e003e00fe03fe0ffe3ffe3ff878f0f1e1e3c3c7878f00000"
+    },
+    {
+      "id": "lifebuoy",
+      "title": "A lifebuoy",
+      "level": "medium",
+      "cells": "07c038e0e0e3ffe7ffdb06e60ccc199833b06dfff3ffe383838e01f00"
+    },
+    {
+      "id": "music-note",
+      "title": "A musical note",
+      "level": "medium",
+      "cells": "01f003e007c00e00180030006000c007803f007e00fc01f803f003c00"
+    },
+    {
+      "id": "skull",
+      "title": "A skull",
+      "level": "medium",
+      "cells": "07c03fe0ffe1ffc7ffcfff9fff31c6638cefb8fbe0ff80fe012402480"
+    },
+    {
+      "id": "cheese",
+      "title": "A piece of cheese",
+      "level": "medium",
+      "cells": "6000e201ff03ff077f06c60f8f0f1e3ff0efc1de03e007800e0010000"
+    },
+    {
+      "id": "lungs",
+      "title": "Lungs",
+      "level": "medium",
+      "cells": "01000a803580eb83ff8fdf9f1f3e3efc7ff8fff1ffe3ffc7ef0798030"
+    },
+    {
+      "id": "pirate",
+      "title": "A pirate",
+      "level": "medium",
+      "cells": "03800a803b81ffcfffffc7d1fb207e44e4c0099f31bec1ef01fc01f00"
+    },
+    {
+      "id": "scooter",
+      "title": "A scooter",
+      "level": "medium",
+      "cells": "000001c003c000800100030006000c0038c0dbc37efebf81ee0380000"
+    },
+    {
+      "id": "bat",
+      "title": "A bat",
+      "level": "hard",
+      "cells": "000000000000000f01ef079f1f0ff80fe007000000000000000000000"
+    },
+    {
+      "id": "donkey",
+      "title": "A donkey",
+      "level": "hard",
+      "cells": "00000000004001800787ff9ffffff0ffe07fc0c38187030e000000000"
+    },
+    {
+      "id": "emoticon-devil",
+      "title": "A little devil",
+      "level": "hard",
+      "cells": "03819fcdfff3ffe7ffcefbbce7fffffffef779e0f1ffc3ff81fc00e00"
+    },
+    {
+      "id": "fruit-pineapple",
+      "title": "A pineapple",
+      "level": "hard",
+      "cells": "01000f801e00ff807c00f80358077019303ae064c07700ee00f800e00"
+    },
+    {
+      "id": "key",
+      "title": "A key",
+      "level": "hard",
+      "cells": "000000000000c007e00fe039fff3ffe7fefe71f8e0c1c000000000000"
+    },
+    {
+      "id": "panda",
+      "title": "A panda",
+      "level": "hard",
+      "cells": "00004713ffffc1ff01ecd999b33366600c4210ce60c180fe007000000"
+    },
+    {
+      "id": "baby-carriage",
+      "title": "A pram",
+      "level": "hard",
+      "cells": "006000f001f003e007dc0ffc001fff1ffc3ff87ff1bf633e43cf870e0"
+    },
+    {
+      "id": "compass",
+      "title": "A compass",
+      "level": "hard",
+      "cells": "07c03fe0ffe3ffe7f9dfc3ff0ffc9ff87fe1fdcff3ffe3ff83fe01f00"
+    },
+    {
+      "id": "hiking",
+      "title": "A hiker",
+      "level": "hard",
+      "cells": "01c003800200cc01b8037906fe0ddc07880f101b2036404c819903320"
+    },
+    {
+      "id": "stocking",
+      "title": "A stocking",
+      "level": "hard",
+      "cells": "07f01fe030406080ff00fc00f801f003e00fc03f80ff01fc03e003000"
+    },
+    {
+      "id": "temple-buddhist",
+      "title": "A pagoda",
+      "level": "hard",
+      "cells": "000002000e033e63ff83fe3001bffe3ff87ff0ffe1f7c3c7878f0f1e0"
+    },
+    {
+      "id": "candelabra",
+      "title": "A candelabra",
+      "level": "hard",
+      "cells": "01000200c46188c31186231eef19cc31187ff00e00080010007001f00"
+    },
+    {
+      "id": "sausage",
+      "title": "A sausage",
+      "level": "hard",
+      "cells": "003c003800f003f007e00fc01f807f01fc3ffaffe7ff8ffe1ff807c00"
+    },
+    {
+      "id": "star",
+      "title": "A star",
+      "level": "hard",
+      "cells": "0000020004001c003803fe1fff1ffc1ff01fc03f807f01c7030600000"
+    },
+    {
+      "id": "tram",
+      "title": "A tram",
+      "level": "hard",
+      "cells": "0fe003003f80ff83ff86030c06180c30187ff0fbe1e3c1ff018c060c0"
+    },
+    {
+      "id": "diamond-stone",
+      "title": "A diamond",
+      "level": "hard",
+      "cells": "1ff06db19133636fffed8d99131b6c1ef01dc03f803e0038007000400"
+    },
+    {
+      "id": "eye",
+      "title": "An eye",
+      "level": "hard",
+      "cells": "000000000e00ff83c78f27bce7fbeff39ef278f1e0ff8038000000000"
+    },
+    {
+      "id": "kettle",
+      "title": "A kettle",
+      "level": "hard",
+      "cells": "0fc07fe1e183000e009dff9fff3bfc6ff99ffb3ff67fecffdfff9ffe0"
+    },
+    {
+      "id": "spider",
+      "title": "A spider",
+      "level": "hard",
+      "cells": "0820104060c0dd8cfe6efb8ffe0ff87ffdbfecffe13e4238840108020"
+    },
+    {
+      "id": "spray-bottle",
+      "title": "A spray bottle",
+      "level": "hard",
+      "cells": "0fd01e801d0003007200e403e007c01f803f007e00fc01f803f003e00"
+    },
+    {
+      "id": "tree",
+      "title": "A tree",
+      "level": "hard",
+      "cells": "0f003f00ffc1ffc3ff87ff8fff3ffe7ff87fe0ff80780030006000c00"
+    },
+    {
+      "id": "unicorn",
+      "title": "A unicorn",
+      "level": "hard",
+      "cells": "0002000c007801f007ee0ffffdfff8fff1ffe1bfc2c181830306030c0"
+    },
+    {
+      "id": "bowling",
+      "title": "A bowling ball",
+      "level": "hard",
+      "cells": "07c03fe0fbe3e3e647dc7ff9ffff3ffe7ffffdfff3ffe3ff83fe01f00"
+    },
+    {
+      "id": "chess-bishop",
+      "title": "A chess bishop",
+      "level": "hard",
+      "cells": "038007000e003e00f803e2078c1f3c3ff83fe07fc03e000007ff0ffe0"
+    },
+    {
+      "id": "heart-broken",
+      "title": "A broken heart",
+      "level": "hard",
+      "cells": "000079f1f9f7f3fff3ffe7ff9fbf7e7dfc73f077c06f007c002000000"
+    },
+    {
+      "id": "microphone",
+      "title": "A microphone",
+      "level": "hard",
+      "cells": "03800f801f003e007c00f801f01bec3398202071c07f0038002000400"
+    },
+    {
+      "id": "duck",
+      "title": "A duck",
+      "level": "hard",
+      "cells": "06003f007e019e0f3c0ff807e00fe03ffa7ffcfff1ffe3ff87ff03f80"
+    },
+    {
+      "id": "flower",
+      "title": "A flower",
+      "level": "hard",
+      "cells": "038007007fc0f781c7038e07bc0ff80380e739f1f1e7c3ef83fe01f00"
+    },
+    {
+      "id": "hair-dryer",
+      "title": "A hair dryer",
+      "level": "hard",
+      "cells": "1f00ffc19fa31f463e4ffd8ff00e000c0018003000600040004000000"
+    },
+    {
+      "id": "ninja",
+      "title": "A ninja",
+      "level": "hard",
+      "cells": "07c03fe0ffe3ffe7ffdf07f001e003cc67800dfff3ffe3ff83fe01f00"
+    },
+    {
+      "id": "mower",
+      "title": "A lawnmower",
+      "level": "hard",
+      "cells": "0001c0008001800300020006000d800b807839fffa7f36ff670380000"
+    },
+    {
+      "id": "wheel-barrow",
+      "title": "A wheelbarrow",
+      "level": "hard",
+      "cells": "0000000380010001ffe1ffc3ff07fe0fc0127820905120c3c00000000"
+    },
+    {
+      "id": "bird",
+      "title": "A bird",
+      "level": "hard",
+      "cells": "000000008001800380079e0ffe0fee1ff81fe07f81fe07f8070000000"
+    },
+    {
+      "id": "fire",
+      "title": "A flame",
+      "level": "hard",
+      "cells": "008003000e003c007c00fc09fc1bfc37787e70fce1f1c1e781fe01f00"
+    },
+    {
+      "id": "flower-tulip",
+      "title": "A tulip",
+      "level": "hard",
+      "cells": "01003fe07fc0ff81ff03fe07fc07f067ccf079f1f1f7c3ef83fe01f00"
+    },
+    {
+      "id": "pizza",
+      "title": "A slice of pizza",
+      "level": "hard",
+      "cells": "0fe07ff1eff38fe33f87ff07fc0e380c601dc01f001c0038002000400"
+    },
+    {
+      "id": "ice-cream",
+      "title": "An ice cream",
+      "level": "hard",
+      "cells": "03801fc03f80ff83ff87ff0ffe0ff80c6008801b001c0038002000400"
+    },
+    {
+      "id": "pretzel",
+      "title": "A pretzel",
+      "level": "hard",
+      "cells": "00000000fbe33e6c387820f0e1e3e3cc66f078e0e3e3e4fe400000000"
+    },
+    {
+      "id": "saxophone",
+      "title": "A saxophone",
+      "level": "hard",
+      "cells": "7c00fc0078007800f001e003c0077e0e7c1cf03fe07fc0ff80fe00f80"
+    },
+    {
+      "id": "sheep",
+      "title": "A sheep",
+      "level": "hard",
+      "cells": "03801fc07fc1ffc3ff87ff0c06780f76dc306060c0c180d601fc00e00"
+    },
+    {
+      "id": "rabbit",
+      "title": "A rabbit",
+      "level": "hard",
+      "cells": "038007c00fc003e007601fc7ff9ffe3ff87e60fec7fd8ff983f98ff30"
+    },
+    {
+      "id": "routes",
+      "title": "A signpost",
+      "level": "hard",
+      "cells": "010003f007f1ffe7f807e0007e00fe01f802000400080010007001f00"
+    },
+    {
+      "id": "ship-wheel",
+      "title": "A ship's wheel",
+      "level": "hard",
+      "cells": "000030603f807701c706730ce67fff3398673071c07700fe030600000"
+    },
+    {
+      "id": "turtle",
+      "title": "A turtle",
+      "level": "hard",
+      "cells": "010007000e003e01390f07beef9ddc3398124071c0f781ef030602080"
+    },
+    {
+      "id": "microscope",
+      "title": "A microscope",
+      "level": "hard",
+      "cells": "0100030007004f01ce079c1c0030006000c1f980e38183cf0fff1ffe0"
+    },
+    {
+      "id": "tent",
+      "title": "A tent",
+      "level": "hard",
+      "cells": "000080030406080438007001b002200c60104060c08083019fffc0000"
+    },
+    {
+      "id": "tortoise",
+      "title": "A tortoise",
+      "level": "hard",
+      "cells": "000000000020f8f3f9eff7dfcd3e7003e0ffc0ff81930606000000000"
+    },
+    {
+      "id": "cookie",
+      "title": "A cookie",
+      "level": "hard",
+      "cells": "07003e00fe038e07bf1fff33ffe67ffcefff9dffb3e7e3cf83fe01f00"
+    },
+    {
+      "id": "seal",
+      "title": "A rosette",
+      "level": "hard",
+      "cells": "07c01fc07fc0e3838386030f1e0eb81ff03fe0ffe1f7c6cec08800100"
+    },
+    {
+      "id": "baby-bottle",
+      "title": "A baby bottle",
+      "level": "hard",
+      "cells": "7d81ff83f307c60f1c1c7c11fc67bcfedcff7c1df81fe01f801e00180"
+    },
+    {
+      "id": "flask",
+      "title": "A flask",
+      "level": "hard",
+      "cells": "07c01f801f003e007c00f803d80ff81bf063f083230064004fff8ffe0"
+    },
+    {
+      "id": "unicycle",
+      "title": "A unicycle",
+      "level": "hard",
+      "cells": "07c00f80040008001000f803f80c98193022204440c1818301fc01f00"
+    },
+    {
+      "id": "beach",
+      "title": "A beach umbrella",
+      "level": "hard",
+      "cells": "e001c003800604003f01ff07ff1fff02a00100020004001fc1ff87ff0"
+    },
+    {
+      "id": "leaf",
+      "title": "A leaf",
+      "level": "hard",
+      "cells": "0000000c07f8ffe3ffcf9f3efe73f8eff1bfc17f01fc03e0040008000"
+    },
+    {
+      "id": "rice",
+      "title": "A bowl of rice",
+      "level": "hard",
+      "cells": "004400d803307fc1c706030c067ffffffefff9fff1ffc1ff01fc01f00"
+    },
+    {
+      "id": "soccer",
+      "title": "A football",
+      "level": "hard",
+      "cells": "07c03fe0c46308667cdfdffe0fec1bc82798cd3f93e3e38383de01f00"
+    },
+    {
+      "id": "french-fries",
+      "title": "French fries",
+      "level": "hard",
+      "cells": "0e0013807500a3816503ba06541c3c1c703fe07fc0ff81ff03fe03f80"
+    },
+    {
+      "id": "moon-waning-crescent",
+      "title": "A crescent moon",
+      "level": "hard",
+      "cells": "01f007801e007801f003c007800f001e003c007c007800780078007c0"
+    },
+    {
+      "id": "foot-print",
+      "title": "A footprint",
+      "level": "hard",
+      "cells": "007007e015c080007e01fc07f80fe01f001c003c00f801f003e003800"
+    },
+    {
+      "id": "fruit-cherries",
+      "title": "Cherries",
+      "level": "hard",
+      "cells": "010003800fc01fc03f80df812702600c4078f0b2e3e7e7cfc79f071c0"
+    },
+    {
+      "id": "gondola",
+      "title": "A cable car",
+      "level": "hard",
+      "cells": "0000008037987fe7f818200ffe1ffc24484890b1a1ffc3ff87ff00000"
+    },
+    {
+      "id": "headphones",
+      "title": "Headphones",
+      "level": "hard",
+      "cells": "07c03fe0e0e3006600c800b001e003c007f07fe0ffc1ff83ef079e0f0"
+    },
+    {
+      "id": "alarm",
+      "title": "An alarm clock",
+      "level": "hard",
+      "cells": "10106033bfbae3a3018c21984320824104c39981b100438383fe01f00"
+    },
+    {
+      "id": "grill",
+      "title": "A barbecue",
+      "level": "hard",
+      "cells": "0a80150015002a03ff07fe0ffc0ff00fc00f803200c3c1fd861f080c0"
+    },
+    {
+      "id": "toilet",
+      "title": "A toilet",
+      "level": "hard",
+      "cells": "007c019803d007a00c401880313ffe7ffcc018c030c0c0e300fc01f80"
+    },
+    {
+      "id": "billiards",
+      "title": "A billiard ball",
+      "level": "hard",
+      "cells": "07c03fe0ffe3c1e739dcd9f9b3f1c7e6cfcd9dce73c1e3ff83fe01f00"
+    },
+    {
+      "id": "school",
+      "title": "A graduation cap",
+      "level": "hard",
+      "cells": "000002001f007f03ff9fffcfff87f1038230647bc87f007c002000000"
+    },
+    {
+      "id": "skull-crossbones",
+      "title": "A skull and crossbones",
+      "level": "hard",
+      "cells": "03c01fc03fc0cd819303fe03bc07f005e00ac3803bf7e0fe0f8fb8018"
+    },
+    {
+      "id": "spider-web",
+      "title": "A spider's web",
+      "level": "hard",
+      "cells": "010007000e006b01391cf9ff5faffa2ba85fd0bb8077018303de00000"
+    },
+    {
+      "id": "egg-easter",
+      "title": "An Easter egg",
+      "level": "hard",
+      "cells": "03800f803f8063011103760ffe1ffc3ef818c0c461ddc1ff01fc01f00"
+    },
+    {
+      "id": "owl",
+      "title": "An owl",
+      "level": "hard",
+      "cells": "0000c019fbf3ffe7ffccf9b0e1cc999933b76d9f31e3c06c007000400"
+    },
+    {
+      "id": "desk-lamp",
+      "title": "A desk lamp",
+      "level": "hard",
+      "cells": "020007e00fc03f806e819a06001c0018001800300030003001fc03f80"
+    },
+    {
+      "id": "fruit-watermelon",
+      "title": "A slice of watermelon",
+      "level": "hard",
+      "cells": "0008001800f003b00de03fc0ff836f0ff63fe8dbb1fece730ffc07e00"
+    },
+    {
+      "id": "bomb",
+      "title": "A bomb",
+      "level": "hard",
+      "cells": "00100728110072b1f307f01ff07ff0ffe1ffc3ff87ff07fc07f007c00"
+    },
+    {
+      "id": "slide",
+      "title": "A slide",
+      "level": "hard",
+      "cells": "7001f003200440088011003f806f808981f3036304430f831b03e2038"
+    },
+    {
+      "id": "campfire",
+      "title": "A campfire",
+      "level": "hard",
+      "cells": "010006000e001e00be016c03d8073007e00703803bf7e0fe0f8fb8018"
+    },
+    {
+      "id": "hand-saw",
+      "title": "A hand saw",
+      "level": "hard",
+      "cells": "0004003c00f807f01f80ff03f807f077e1ff036c03600640078006000"
+    },
+    {
+      "id": "kite",
+      "title": "A kite",
+      "level": "hard",
+      "cells": "018007801f807f81ffc3ff87ff0ffc0ff00fe00f839e019c01b001c00"
+    },
+    {
+      "id": "ferris-wheel",
+      "title": "A Ferris wheel",
+      "level": "hard",
+      "cells": "03800f8064c380e701cc7191f123e247c4cf99d173e3e19303fe04e40"
+    },
+    {
+      "id": "earth",
+      "title": "The Earth",
+      "level": "hard",
+      "cells": "07c03fe0ff63fc67e05fc0fc01efc3cfc78f8d1f931fe31f83fe01f00"
+    },
+    {
+      "id": "bicycle-penny-farthing",
+      "title": "A penny-farthing",
+      "level": "hard",
+      "cells": "000003800300ff80fd83898e119c233842f08da01fe06d619e7e00000"
+    },
+    {
+      "id": "brain",
+      "title": "A brain",
+      "level": "hard",
+      "cells": "03003fe0f6e3086c7878037c67e193da65f189ff701fc003c00780000"
+    },
+    {
+      "id": "globe-model",
+      "title": "A globe",
+      "level": "hard",
+      "cells": "00101f306361834306860d04120eec0fb060e0ff807c002003f807f00"
+    },
+    {
+      "id": "stethoscope",
+      "title": "A stethoscope",
+      "level": "hard",
+      "cells": "e381c70306040ce819f032e067e0c6c188ee10f8206040c180fe00f80"
+    },
+    {
+      "id": "yin-yang",
+      "title": "A yin-yang symbol",
+      "level": "hard",
+      "cells": "07c03fe0c0e309e43bd827f00fe0ffc7ff8dfd11f337e37f83fe01f00"
+    },
+    {
+      "id": "pyramid",
+      "title": "A pyramid",
+      "level": "hard",
+      "cells": "010007001f003e00d60124064c188c3398dfd9f1f780f783c3fe00e00"
+    },
+    {
+      "id": "airplane",
+      "title": "An aeroplane",
+      "level": "hard",
+      "cells": "0006001dc073f9c3ff01fc00f801f807f01ce3f1c1c1c181810302000"
+    },
+    {
+      "id": "peace",
+      "title": "A peace sign",
+      "level": "hard",
+      "cells": "07c03fe0c4630864105820f041e1c3c7c79fcd75d3c9e31183fe01f00"
+    },
+    {
+      "id": "sword",
+      "title": "A sword",
+      "level": "hard",
+      "cells": "f801f803b807b80fb80fb80fb80fbe0fbc0ff00fc00fc01dc031c0010"
+    },
+    {
+      "id": "knife",
+      "title": "A knife",
+      "level": "hard",
+      "cells": "00040018007001e007c01f007e01f807f01fc07f01fe07980e0008000"
+    },
+    {
+      "id": "hat-fedora",
+      "title": "A hat",
+      "level": "hard",
+      "cells": "0000000071c0ff83ff87ff0ffe1ffc0000800bfffffff3ff800000000"
+    },
+    {
+      "id": "bug",
+      "title": "A beetle",
+      "level": "hard",
+      "cells": "082018c03f807f07ffcfff8f1c3ffe7ffc78f0f1e3ffe1ff01fc01f00"
+    },
+    {
+      "id": "sack",
+      "title": "A sack",
+      "level": "hard",
+      "cells": "11101fc03f807f000001fc07fc1ffc3ff8fff9fff3ffe7ffcfff8ffe0"
+    },
+    {
+      "id": "horseshoe",
+      "title": "A horseshoe",
+      "level": "hard",
+      "cells": "38387070e0e180c701ce0398030000701ce039c0734163ff83de01f00"
+    },
+    {
+      "id": "controller",
+      "title": "A game controller",
+      "level": "hard",
+      "cells": "000000007fc1ffc7fdcc779fff7fffffffffffc07f007400400000000"
+    },
+    {
+      "id": "rocket",
+      "title": "A rocket",
+      "level": "hard",
+      "cells": "010007001f007f00fe018c031807f00fe01fc03f80ff837d86fb08020"
+    },
+    {
+      "id": "taco",
+      "title": "A taco",
+      "level": "hard",
+      "cells": "0000000000007703ff8cc1910166038c03900dfff1ffc000000000000"
+    },
+    {
+      "id": "fire-truck",
+      "title": "A fire engine",
+      "level": "hard",
+      "cells": "000000e003001c00e000073ffd66d949b39b7fffff7f74c6470700000"
+    },
+    {
+      "id": "incognito",
+      "title": "A hat and glasses",
+      "level": "hard",
+      "cells": "04400f803f807f01ff03fe00007fff000078f11b121c24284c89860c0"
+    },
+    {
+      "id": "gavel",
+      "title": "A gavel",
+      "level": "hard",
+      "cells": "00c003800f003f80ff01ffc07f81fe07781ce07181c007001c1ff07f8"
+    },
+    {
+      "id": "snowman",
+      "title": "A snowman",
+      "level": "hard",
+      "cells": "03800f809f271c7739c3fe03f803e007c01fc03f807f00fe01fc00e00"
+    },
+    {
+      "id": "watch",
+      "title": "A wristwatch",
+      "level": "hard",
+      "cells": "07c00f801f007f01830202040408081010202060c07f007c00f801f00"
+    },
+    {
+      "id": "anchor",
+      "title": "An anchor",
+      "level": "hard",
+      "cells": "03800f801b001c001001f803f000804104c219843308631183fe01f00"
+    },
+    {
+      "id": "shovel",
+      "title": "A shovel",
+      "level": "hard",
+      "cells": "004001c007c00cc00cc01dc07f19cc7f00fc03f807f80ff00fc00e000"
+    },
+    {
+      "id": "puzzle",
+      "title": "A jigsaw piece",
+      "level": "hard",
+      "cells": "06001e003c07ff8fff1ffe3ffc1ffe1ffe3ffcfff7ff8f9f1e1e3c3c0"
+    },
+    {
+      "id": "wrench",
+      "title": "A spanner",
+      "level": "hard",
+      "cells": "1c001e001c043c0cf81ff01fe03fe01fe003e003e003e003e00380020"
+    },
+    {
+      "id": "ring",
+      "title": "A ring",
+      "level": "hard",
+      "cells": "07c00f801f001c00fe03260c06100420084010802180c18301fc01f00"
+    },
+    {
+      "id": "axe-battle",
+      "title": "A battle axe",
+      "level": "hard",
+      "cells": "00e007c00f801f803fe01fc07f81de073c1c007001c007001c0010000"
+    },
+    {
+      "id": "pinwheel",
+      "title": "A pinwheel",
+      "level": "hard",
+      "cells": "02001c0038007000e7c1df81ffffc0ffc0ffc1f7800f001e003c00600"
+    },
+    {
+      "id": "coach-lamp",
+      "title": "A lantern",
+      "level": "hard",
+      "cells": "00c0018007803fc8c0d08131027f0cc6190c3208401f803f003c00300"
+    },
+    {
+      "id": "kangaroo",
+      "title": "A kangaroo",
+      "level": "hard",
+      "cells": "000000180f103ff0ff81ff03fc0fc81f2164018800200040018000000"
+    },
+    {
+      "id": "lead-pencil",
+      "title": "A pencil",
+      "level": "hard",
+      "cells": "003000f001f00df03de0fd83fc0ff83fe01f81be031807a01f0030000"
+    },
+    {
+      "id": "feather",
+      "title": "A feather",
+      "level": "hard",
+      "cells": "000c007803800fc03f00f003f807801c007f00fc03000600080020000"
+    },
+    {
+      "id": "tennis",
+      "title": "A tennis racket",
+      "level": "hard",
+      "cells": "00f007301830306040c181030607180fe03800c0f3032404400d800e0"
+    },
+    {
+      "id": "broom",
+      "title": "A broom",
+      "level": "hard",
+      "cells": "0004001c007001c03f023c3e387e30fe20fe00fe01fe01f800f000e00"
+    },
+    {
+      "id": "dumbbell",
+      "title": "A dumbbell",
+      "level": "hard",
+      "cells": "0a00fc01f003c00fc00dc031c001c001c601d801f801e007c01f80280"
+    },
+    {
+      "id": "needle",
+      "title": "A syringe",
+      "level": "hard",
+      "cells": "0010003003700fe03700c7033c0c7032c067006c01f00640080000000"
+    },
+    {
+      "id": "hammer",
+      "title": "A hammer",
+      "level": "hard",
+      "cells": "004001c001c007c00f803fc0f303c40f003c00f003c00f000c0000000"
+    },
+    {
+      "id": "oar",
+      "title": "An oar",
+      "level": "hard",
+      "cells": "4001c001c001c001c001c001c001f001f803f807f807f007e00780060"
+    },
+    {
+      "id": "candy",
+      "title": "A sweet",
+      "level": "hard",
+      "cells": "0020006000e000e07ce1fc03f807f00fe01fc39f03800380030002000"
+    },
+    {
+      "id": "ruler",
+      "title": "A ruler",
+      "level": "hard",
+      "cells": "00100030003003f00fc01f00dc01f00fc02f007c07f007c0070004000"
+    },
+    {
+      "id": "egg-fried",
+      "title": "A fried egg",
+      "level": "hard",
+      "cells": "03c00cc030c1c0c638d8b8e2f8c7f18fe38f870e1b0023c080c600f80"
+    }
+  ]
+}
