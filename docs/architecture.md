@@ -24,6 +24,8 @@ src/
     logic.ts          generator, solver, check. No DOM, no Preact.
     Board.tsx         touch UI for this puzzle
     index.ts          exports the PuzzlePlugin
+    (solver.ts where the solver is its own file; logical also has clue.ts,
+     themes.ts and text.ts for its clue model, word lists and sentences)
 test/                 Vitest, Node environment, logic only
 tools/                icon generator, end-to-end smoke test
 ```
@@ -42,6 +44,7 @@ interface PuzzleLogic<P, S, St> {
   supportsPencil: boolean    // shows the pencil tool
   pencilLabel?: string       // relabels it, e.g. 'Cross' for nonograms
   pencilIcon?: 'pencil' | 'cross'   // icon of that tool, default 'pencil'
+  fillsPage?: boolean        // the board takes the height left on the page, see Sizing
   generate(rng: Rng, sizeId: string, difficulty: Difficulty): { puzzle: P; solution: S }
   initialState(puzzle: P): St
   check(puzzle: P, solution: S, state: St): 'solved' | 'mistakes' | 'ok'
@@ -67,6 +70,7 @@ Rules:
 - **Read-only.** With `readOnly` the board ignores taps, drags and keys, marks no selected or focus cell and leaves out its own controls (Sudoku hides the digit row). The shell draws the stamp and the buttons of the solved page.
 - **Three kinds of mark.** Givens and clues are print (`--font-print`, `--ink-given`). Entries are pen (`--font-hand` bold, `--ink-pen`) inside a `span.pen` with a `--tilt` between −3° and 3° computed from row and column, so an entry leans the same way every time it is drawn. Notes are pencil (`--font-hand` regular, `--ink-pencil`). A selected or focus cell is filled with `--selection`. A board's styles live in its own block of `styles.css` and use only these tokens.
 - **Sizing.** The shell renders a frame of width `min(100vw - 40px, 60vh)`. Text inside a board is sized in container units of the board, so it scales with the frame. The board draws its grid as a square of that width (`width: 100%; aspect-ratio: 1`) and may place its own controls, such as Sudoku's digit row, underneath. The shell's tool row follows below the frame. Board, controls and tool row together must fit a 411×830 px viewport without scrolling, also below the update banner; the smoke test asserts this for every size and for the solved page.
+- **Filling the page.** A plugin whose board cannot have a fixed height, because it holds a text list, sets `fillsPage`. The shell then makes the puzzle page exactly one screen high (`#app` becomes that high, the update banner included) and turns the frame into a flex column that takes all height between title and tool row. The board's root element is stretched to that height and must handle its own overflow, typically with one scrolling child. The page itself still never scrolls. Logical is the only type that uses it.
 - **Difficulty** is `easy | medium | hard` everywhere; labels belong to the shell.
 
 Register the plugin in `core/registry.ts` (UI) and its logic in `core/logicRegistry.ts` (worker).

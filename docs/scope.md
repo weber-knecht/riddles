@@ -1,6 +1,6 @@
 # Project scope
 
-Status: version 1.1.0, as built, 2026-11-15. Version 1.1.0 changes the look, not the features.
+Status: version 1.2.0, as built, 2026-12-06. Version 1.1.0 changed the look; version 1.2.0 adds the Logical.
 
 ## Goal
 
@@ -8,17 +8,18 @@ A web app for one person, used on a Samsung Galaxy A26 5G (SM-A266B/DS, 6.7" 108
 
 ## In scope (version 1)
 
-- Puzzle types: Sudoku 9x9, Binairo (Takuzu) 10x10 and 12x12, Nonogram (Picross) 10x10 and 15x15. Classic rules only, no variants.
+- Puzzle types: Sudoku 9x9, Binairo (Takuzu) 10x10 and 12x12, Nonogram (Picross) 10x10 and 15x15, Logical (logic grid puzzle) with three or four categories of five items. Classic rules only, no variants.
+- A Logical has English text clues from eleven everyday themes. The themes and their wording are data in the plugin.
 - Three difficulty levels per type, graded by the solving techniques required, not only by clue count.
 - Every puzzle has a visible seed, printed as its number ("No. K7QF2M"); entering the same number with the same size and difficulty regenerates the same puzzle.
 - One in-progress game per puzzle type, auto-saved, resumed on return.
-- Pencil marks (small candidate notes) where the puzzle type has them on paper: Sudoku yes, Binairo and Nonogram no.
+- Pencil marks (small candidate notes) where the puzzle type has them on paper: Sudoku yes, Binairo, Nonogram and Logical no.
 - Eraser and single-step undo.
 - Check on request: reports whether the current grid is correct. Nothing is marked automatically.
 - Solved page: when Check finds the grid solved, the finished board stays on screen, read-only, under a red "Solved" stamp, with "Next puzzle" and "Contents" below it.
 - Light and dark theme following the system setting.
 - Fully offline after the first load.
-- Phone handling: the installed app is locked to portrait, pinch zoom and double-tap zoom are off, and every board with its controls fits the screen without scrolling.
+- Phone handling: the installed app is locked to portrait, pinch zoom and double-tap zoom are off, and every board with its controls fits the screen without scrolling. A text list inside a board may scroll, the page may not: the clues of a Logical scroll in their own window while grid and tool row stay put.
 - Generation feedback: "Printing your puzzle…" appears only when a puzzle takes longer than 300 ms. Going back cancels the generation. After 15 seconds the app gives up and offers "Try again". Target: hard puzzles within two seconds on the phone.
 - Saved data that cannot be used (corrupt, another storage schema, another generator version) is discarded with a one-line notice. Data of puzzle types that no longer exist is removed silently.
 - A new version is announced with a one-line banner ("A new edition is out.") and applied only when the user taps Reload. The app looks for a new version on open and when it returns to the foreground.
@@ -44,12 +45,13 @@ A web app for one person, used on a Samsung Galaxy A26 5G (SM-A266B/DS, 6.7" 108
 ## User experience principles
 
 - Pen and paper first. The screen is the sheet of paper; the finger is the pen. Anything paper cannot do is left out unless it removes friction that paper does not have.
-- Touch targets at least 48 px. Grids fill the width in portrait; nothing requires landscape.
+- Touch targets at least 48 px. Grid cells are exempt and are as large as the board allows; the clue rows of a Logical are exempt too (full width, at least 36 px high). Grids fill the width in portrait; nothing requires landscape.
 - No modal clutter. One screen for choosing a puzzle (the contents page), one for solving it (a puzzle page).
 - Input model per puzzle type:
   - Sudoku: tap a cell, tap a digit on a fixed number row at the bottom. Toggle between pen and pencil. Tap the same digit again to erase it.
   - Binairo: tap a cell to cycle empty, 0, 1.
   - Nonogram: tap to fill, a mode toggle (Cross) to mark crosses. Drag to paint a run of cells along a row or column.
+  - Logical: tap a cell to cycle empty, cross, tick. Drag to cross out a run of empty cells. A tick crosses out nothing for you. Tap a clue to strike it through.
 
 ## Look
 
@@ -92,6 +94,14 @@ None.
 
 ## Resolved decisions
 
+- 2026-12-06 (iteration 7, issue #9): The Logical is the fourth puzzle type. Sizes are "Small" (three categories) and "Large" (four), both with five items and the triangular magazine grid.
+- 2026-12-06: The puzzle page of a Logical is fixed; only the clue list scrolls. This is the one exception to "nothing scrolls while solving".
+- 2026-12-06: Clue types are "is", "is not", comparison on the ordered category and "either … or". "Next to" and "of A and B, one … the other …" are left out.
+- 2026-12-06: Levels are graded by the hardest step needed: easy only direct steps, medium at least one comparison, hard at least one indirect exclusion. At most 10 clues (Small) and 13 (Large); neither comparisons nor either-or clues are more than half of a puzzle.
+- 2026-12-06: Check counts a wrong tick and a wrong cross as mistakes. The puzzle is solved when the names are ticked against every other category; the other blocks may stay unfinished. There is no solution table.
+- 2026-12-06: Struck clues are saved with the game and undone by Undo.
+- 2026-12-06: Eleven themes: neighbours, holiday, bakery, sports club, allotment, music school, restaurant, book club, farmers' market, zoo keepers, space crew. A new theme is its own small issue and raises the generator version, which discards an unfinished Logical.
+- 2026-12-06: Version 1.2.0 is the annotated tag `v1.2.0`.
 - 2026-11-15 (iteration 6, issue #8): The app takes the "printed puzzle book" look from `design/`. It is a restyle: no feature, input model or screen was added or removed.
 - 2026-11-15: Seeds stay six characters from the seed alphabet. Only the interface calls them numbers; five-digit numbers as drawn in the design were rejected because they would change which puzzle a seed gives.
 - 2026-11-15: The solved page keeps the finished board, read-only, under the stamp. The saved game is still cleared at that moment, so leaving the page leaves nothing behind.

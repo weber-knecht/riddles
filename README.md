@@ -1,6 +1,6 @@
 # Riddles
 
-A personal puzzle app for one phone. It generates Sudoku, Binairo and Nonogram puzzles with exactly one solution and lets you solve them the way you would on paper: no hints, no automatic error marks, check only when you ask.
+A personal puzzle app for one phone. It generates Sudoku, Binairo, Nonogram and Logical (logic grid) puzzles with exactly one solution and lets you solve them the way you would on paper: no hints, no automatic error marks, check only when you ask.
 
 Live app: https://weber-knecht.github.io/riddles/
 
@@ -51,7 +51,7 @@ Opening the app with `?bench` (https://weber-knecht.github.io/riddles/?bench) ge
 
 Every push to `main` runs `.github/workflows/deploy.yml`: install, `npm test`, `npm run build`, then publish `dist/` to GitHub Pages. A failing test stops the deploy. The phone picks the new build up through the update banner.
 
-Releases are annotated git tags (`v1.0.0`, `v1.1.0`). The version number comes from `package.json`.
+Releases are annotated git tags (`v1.0.0`, `v1.1.0`, `v1.2.0`). The version number comes from `package.json`.
 
 ## Documentation
 
