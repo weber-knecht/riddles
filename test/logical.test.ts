@@ -3,6 +3,16 @@ import { createRng } from '../src/core/rng'
 import type { Clue } from '../src/puzzles/logical/clue'
 import { ITEMS, NAMES, THEMES, castOf, drawCast } from '../src/puzzles/logical/themes'
 import { renderClue } from '../src/puzzles/logical/text'
+import {
+  GRADE,
+  NO,
+  UNKNOWN,
+  YES,
+  countSolutions,
+  holds,
+  markOf,
+  solveWithTechniques,
+} from '../src/puzzles/logical/solver'
 
 const N = ITEMS
 const FIRST_FIVE = [0, 1, 2, 3, 4]
@@ -172,5 +182,195 @@ describe('logical clue text', () => {
         expect(cast.intro).toMatch(/^Five [^{}]+\. Each [^{}]+\.$/)
       }
     }
+  })
+})
+
+describe('logical solver', () => {
+  /** Item number in a puzzle with `n` items per category. */
+  const item = (n: number) => (c: number, i: number) => c * n + i
+
+  it('carries ticks over to the other blocks', () => {
+    const n = 3
+    const x = item(n)
+    // Names against pets and names against drinks are given; pets against drinks follows.
+    const clues: Clue[] = [
+      { type: 'is', a: x(0, 0), b: x(1, 1) },
+      { type: 'is', a: x(0, 1), b: x(1, 2) },
+      { type: 'is', a: x(0, 0), b: x(2, 2) },
+      { type: 'is', a: x(0, 1), b: x(2, 0) },
+    ]
+    const r = solveWithTechniques(3, n, clues, GRADE.direct)
+    expect(r.solved).toBe(true)
+    expect(r.grade).toBe(GRADE.direct)
+    expect(markOf(r.grid, 9, x(1, 1), x(2, 2))).toBe(YES)
+    expect(markOf(r.grid, 9, x(1, 0), x(2, 1))).toBe(YES)
+    expect(markOf(r.grid, 9, x(0, 2), x(1, 0))).toBe(YES)
+    expect(markOf(r.grid, 9, x(1, 2), x(2, 2))).toBe(NO)
+    expect(countSolutions(3, n, clues)).toBe(1)
+  })
+
+  it('ticks the last open cell of a row', () => {
+    const n = 4
+    const x = item(n)
+    const clues: Clue[] = [0, 1, 2].map((i) => ({ type: 'not', a: x(0, 0), b: x(1, i) }))
+    const r = solveWithTechniques(3, n, clues, GRADE.direct)
+    expect(markOf(r.grid, 12, x(0, 0), x(1, 3))).toBe(YES)
+    expect(markOf(r.grid, 12, x(0, 1), x(1, 3))).toBe(NO)
+    expect(r.solved).toBe(false)
+  })
+
+  it('reads either-or as crosses on the other items', () => {
+    const n = 5
+    const x = item(n)
+    const r = solveWithTechniques(
+      3,
+      n,
+      [{ type: 'either', of: x(0, 0), a: x(1, 1), b: x(1, 3) }],
+      GRADE.direct,
+    )
+    expect([0, 1, 2, 3, 4].map((i) => markOf(r.grid, 15, x(0, 0), x(1, i)))).toEqual([
+      NO,
+      UNKNOWN,
+      NO,
+      UNKNOWN,
+      NO,
+    ])
+  })
+
+  it('uses comparisons only from the comparison grade on', () => {
+    const n = 5
+    const x = item(n)
+    const o = 2
+    const younger: Clue = { type: 'cmp', lo: x(0, 0), hi: x(1, 0), diff: null, loFirst: true }
+    const plain = solveWithTechniques(3, n, [younger], GRADE.direct)
+    expect(plain.grid.every((m) => m === UNKNOWN)).toBe(true)
+    expect(plain.grade).toBe(-1)
+    const r = solveWithTechniques(3, n, [younger], GRADE.comparison)
+    expect(r.grade).toBe(GRADE.comparison)
+    expect(markOf(r.grid, 15, x(0, 0), x(o, 4))).toBe(NO)
+    expect(markOf(r.grid, 15, x(1, 0), x(o, 0))).toBe(NO)
+    expect(markOf(r.grid, 15, x(0, 0), x(1, 0))).toBe(NO)
+    expect(markOf(r.grid, 15, x(0, 0), x(o, 3))).toBe(UNKNOWN)
+  })
+
+  it('follows a chain of comparisons and exact distances', () => {
+    const n = 5
+    const x = item(n)
+    const o = 2
+    const chain: Clue[] = [
+      { type: 'cmp', lo: x(0, 0), hi: x(0, 1), diff: null, loFirst: true },
+      { type: 'cmp', lo: x(0, 1), hi: x(0, 2), diff: null, loFirst: true },
+    ]
+    const r = solveWithTechniques(3, n, chain, GRADE.comparison)
+    expect([0, 1, 2, 3, 4].map((i) => markOf(r.grid, 15, x(0, 0), x(o, i)))).toEqual([
+      UNKNOWN,
+      UNKNOWN,
+      UNKNOWN,
+      NO,
+      NO,
+    ])
+    expect([0, 1, 2, 3, 4].map((i) => markOf(r.grid, 15, x(0, 2), x(o, i)))).toEqual([
+      NO,
+      NO,
+      UNKNOWN,
+      UNKNOWN,
+      UNKNOWN,
+    ])
+    const exact = solveWithTechniques(
+      3,
+      n,
+      [{ type: 'cmp', lo: x(0, 0), hi: x(0, 1), diff: 3, loFirst: true }],
+      GRADE.comparison,
+    )
+    expect([0, 1, 2, 3, 4].map((i) => markOf(exact.grid, 15, x(0, 0), x(o, i)))).toEqual([
+      UNKNOWN,
+      UNKNOWN,
+      NO,
+      NO,
+      NO,
+    ])
+    expect([0, 1, 2, 3, 4].map((i) => markOf(exact.grid, 15, x(0, 1), x(o, i)))).toEqual([
+      NO,
+      NO,
+      NO,
+      UNKNOWN,
+      UNKNOWN,
+    ])
+  })
+
+  it('excludes a pair indirectly when no third item fits both', () => {
+    const n = 4
+    const x = item(n)
+    // Anna can only have drink 0 or 1, the cat owner only drink 2 or 3.
+    const clues: Clue[] = [
+      { type: 'not', a: x(0, 0), b: x(2, 2) },
+      { type: 'not', a: x(0, 0), b: x(2, 3) },
+      { type: 'not', a: x(1, 0), b: x(2, 0) },
+      { type: 'not', a: x(1, 0), b: x(2, 1) },
+    ]
+    const without = solveWithTechniques(3, n, clues, GRADE.comparison)
+    expect(markOf(without.grid, 12, x(0, 0), x(1, 0))).toBe(UNKNOWN)
+    const r = solveWithTechniques(3, n, clues, GRADE.indirect)
+    expect(markOf(r.grid, 12, x(0, 0), x(1, 0))).toBe(NO)
+    expect(r.grade).toBe(GRADE.indirect)
+    expect(r.indirectSteps).toBe(1)
+  })
+
+  it('rejects contradictory clues', () => {
+    const x = item(3)
+    expect(() =>
+      solveWithTechniques(
+        3,
+        3,
+        [
+          { type: 'is', a: x(0, 0), b: x(1, 0) },
+          { type: 'not', a: x(0, 0), b: x(1, 0) },
+        ],
+        GRADE.direct,
+      ),
+    ).toThrow()
+  })
+
+  it('judges clues against a solution and counts solutions', () => {
+    const n = 3
+    const x = item(n)
+    // Person 0 has pet 1 and rank 2, person 1 pet 2 and rank 0, person 2 pet 0 and rank 1.
+    const solution = [
+      [0, 1, 2],
+      [1, 2, 0],
+      [2, 0, 1],
+    ]
+    expect(holds(n, { type: 'is', a: x(0, 0), b: x(1, 1) }, solution)).toBe(true)
+    expect(holds(n, { type: 'is', a: x(1, 1), b: x(2, 2) }, solution)).toBe(true)
+    expect(holds(n, { type: 'not', a: x(0, 0), b: x(1, 1) }, solution)).toBe(false)
+    expect(holds(n, { type: 'either', of: x(0, 1), a: x(1, 0), b: x(1, 2) }, solution)).toBe(true)
+    expect(holds(n, { type: 'either', of: x(0, 1), a: x(1, 0), b: x(1, 1) }, solution)).toBe(false)
+    expect(
+      holds(n, { type: 'cmp', lo: x(0, 1), hi: x(0, 0), diff: null, loFirst: true }, solution),
+    ).toBe(true)
+    expect(
+      holds(n, { type: 'cmp', lo: x(0, 1), hi: x(0, 0), diff: 2, loFirst: true }, solution),
+    ).toBe(true)
+    expect(
+      holds(n, { type: 'cmp', lo: x(0, 1), hi: x(0, 0), diff: 1, loFirst: true }, solution),
+    ).toBe(false)
+    expect(
+      holds(n, { type: 'cmp', lo: x(1, 1), hi: x(0, 2), diff: null, loFirst: true }, solution),
+    ).toBe(false)
+
+    expect(countSolutions(3, n, [])).toBe(2)
+    expect(countSolutions(3, n, [], 100)).toBe(36)
+    expect(countSolutions(3, n, [{ type: 'is', a: x(0, 0), b: x(1, 1) }], 100)).toBe(12)
+    expect(
+      countSolutions(
+        3,
+        n,
+        [
+          { type: 'cmp', lo: x(0, 1), hi: x(0, 2), diff: null, loFirst: true },
+          { type: 'cmp', lo: x(0, 2), hi: x(0, 0), diff: null, loFirst: true },
+        ],
+        100,
+      ),
+    ).toBe(6)
   })
 })
