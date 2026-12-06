@@ -117,7 +117,8 @@ describe('binairo generator', () => {
           const grade = gradeOf(n, puzzle.givens)
           expect(grade).toBeGreaterThanOrEqual(min)
           expect(grade).toBeLessThanOrEqual(max)
-          expect(ms).toBeLessThan(500)
+          // The budget is two seconds; a tighter bound fails by chance when test files share the CPU.
+          expect(ms).toBeLessThan(2000)
         }
         process.stdout.write(
           `  ${n}x${n} ${difficulty}: avg ${(totalMs / SEEDS).toFixed(0)} ms, max ${maxMs.toFixed(0)} ms, ` +
