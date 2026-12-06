@@ -270,7 +270,7 @@ export function Solve(props: SolveProps) {
   }
 
   return (
-    <main class="page">
+    <main class={`page${logic.fillsPage ? ' fill' : ''}`}>
       {page(game)}
       <div class={`board-frame${solved ? ' solved' : ''}`}>
         <BoardBoundary

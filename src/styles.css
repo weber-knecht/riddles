@@ -56,13 +56,15 @@ input {
   user-select: text;
   -webkit-user-select: text;
 }
+/* A column of the update banner, if any, and the page. */
 #app {
-  /* Keeps the banner's top margin inside, so it does not add to the page height. */
-  display: flow-root;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
 }
 main {
+  width: 100%;
   max-width: 40rem;
   margin: 0 auto;
   padding: calc(12px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
@@ -418,6 +420,28 @@ input[type='text'] {
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
+}
+/*
+ * A puzzle type that fills the page: the page is exactly one screen high, the
+ * board gets the height between title and tool row and scrolls its own overflow.
+ */
+#app:has(> .page.fill) {
+  height: 100vh;
+  height: 100dvh;
+}
+.page.fill {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.page.fill .board-frame {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+.page.fill .board-frame > :not(.stamp) {
+  flex: 1 1 0;
+  min-height: 0;
 }
 .toolrow {
   display: grid;

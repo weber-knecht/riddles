@@ -37,6 +37,12 @@ export interface PuzzleLogic<P = unknown, S = unknown, St = unknown> {
   pencilLabel?: string
   /** Icon for the pencil tool. Defaults to a pencil. */
   pencilIcon?: 'pencil' | 'cross'
+  /**
+   * The board takes all height left on the puzzle page and scrolls its own
+   * overflow, so the page is exactly one screen high. Without it the board is
+   * as high as its content and must fit the screen by itself.
+   */
+  fillsPage?: boolean
   generate(rng: Rng, sizeId: string, difficulty: Difficulty): { puzzle: P; solution: S }
   initialState(puzzle: P): St
   check(puzzle: P, solution: S, state: St): CheckResult
