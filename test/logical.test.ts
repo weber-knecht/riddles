@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { createRng } from '../src/core/rng'
+import { createRng, puzzleSeedString } from '../src/core/rng'
+import type { Difficulty } from '../src/core/types'
+import {
+  CATEGORIES,
+  CROSS,
+  HARD_MAX_IS,
+  LEVEL_GRADE,
+  MAX_CLUES,
+  TICK,
+  generateLogical,
+  logicalLogic,
+  pairIndex,
+  typeQuota,
+} from '../src/puzzles/logical/logic'
 import type { Clue } from '../src/puzzles/logical/clue'
 import { ITEMS, NAMES, THEMES, castOf, drawCast } from '../src/puzzles/logical/themes'
 import { renderClue } from '../src/puzzles/logical/text'
@@ -372,5 +385,150 @@ describe('logical solver', () => {
         100,
       ),
     ).toBe(6)
+  })
+})
+
+describe('logical generator', () => {
+  const LEVELS: Difficulty[] = ['easy', 'medium', 'hard']
+
+  for (const [size, k] of Object.entries(CATEGORIES)) {
+    for (const level of LEVELS) {
+      it(`makes ${size} ${level} puzzles with one solution that need the level's technique`, () => {
+        for (let i = 0; i < 12; i++) {
+          const g = generateLogical(createRng(`gen-${size}-${level}-${i}`), k, level)
+          const { clues, solution, puzzle, stats } = g
+          const where = `${size} ${level} #${i}`
+
+          for (const clue of clues) expect(holds(N, clue, solution), where).toBe(true)
+          expect(countSolutions(k, N, clues), where).toBe(1)
+
+          const grade = LEVEL_GRADE[level]
+          expect(solveWithTechniques(k, N, clues, grade).solved, where).toBe(true)
+          if (grade > GRADE.direct)
+            expect(solveWithTechniques(k, N, clues, grade - 1).solved, where).toBe(false)
+          expect(stats.grade, where).toBe(grade)
+
+          expect(clues.length, where).toBeLessThanOrEqual(MAX_CLUES[k] as number)
+          expect(stats.counts.cmp, where).toBeLessThanOrEqual(typeQuota(clues.length))
+          expect(stats.counts.either, where).toBeLessThanOrEqual(typeQuota(clues.length))
+          if (level === 'easy') expect(stats.counts.cmp + stats.counts.either, where).toBe(0)
+          if (level === 'hard') expect(stats.counts.is, where).toBeLessThanOrEqual(HARD_MAX_IS)
+          for (const clue of clues)
+            if (clue.type === 'either') expect(clue.a, where).toBeLessThan(clue.b)
+          // No clue is spare: without it the level's techniques get stuck.
+          for (const clue of clues) {
+            const rest = clues.filter((c) => c !== clue)
+            expect(solveWithTechniques(k, N, rest, grade).solved, where).toBe(false)
+          }
+
+          expect(puzzle.k).toBe(k)
+          expect(puzzle.n).toBe(N)
+          expect(puzzle.categories.length).toBe(k)
+          expect(puzzle.clues.length).toBe(clues.length)
+          expect(new Set(puzzle.clues).size, where).toBe(clues.length)
+          for (const text of puzzle.clues) expect(text, where).toMatch(/^[A-Z][^{}]*\.$/)
+          expect(solution[0]).toEqual([0, 1, 2, 3, 4])
+          for (const perm of solution) expect([...perm].sort()).toEqual([0, 1, 2, 3, 4])
+        }
+      })
+    }
+  }
+
+  it('gives the same puzzle for the same seed and plain JSON data', () => {
+    const make = (seed: string) =>
+      logicalLogic.generate(
+        createRng(puzzleSeedString('logical', 'large', 'medium', seed)),
+        'large',
+        'medium',
+      )
+    const a = make('ABC234')
+    expect(make('ABC234')).toEqual(a)
+    expect(make('ABC235')).not.toEqual(a)
+    expect(JSON.parse(JSON.stringify(a))).toEqual(a)
+    expect(() => logicalLogic.generate(createRng('x'), 'huge', 'easy')).toThrow()
+  })
+
+  it('uses every theme sooner or later', () => {
+    const intros = new Set<string>()
+    for (let i = 0; i < 150; i++) {
+      const { puzzle } = generateLogical(createRng(`theme-${i}`), 3, 'easy')
+      intros.add(puzzle.intro.split('.')[0] as string)
+    }
+    expect(intros.size).toBe(THEMES.length)
+  })
+})
+
+describe('logical check', () => {
+  const { puzzle, solution } = generateLogical(createRng('check'), 4, 'easy')
+  const items = puzzle.k * puzzle.n
+  const person = (x: number) => (solution[Math.floor(x / N)] as number[]).indexOf(x % N)
+  /** State with a mark on every pair the callback names. */
+  const stateWith = (mark: (x: number, y: number, together: boolean) => number) => {
+    const state = logicalLogic.initialState(puzzle)
+    for (let x = 0; x < items; x++) {
+      for (let y = x + 1; y < items; y++) {
+        if (Math.floor(x / N) === Math.floor(y / N)) continue
+        state.cells[pairIndex(items, x, y)] = mark(x, y, person(x) === person(y))
+      }
+    }
+    return state
+  }
+
+  it('starts empty', () => {
+    const state = logicalLogic.initialState(puzzle)
+    expect(state.cells.length).toBe(items * items)
+    expect(state.cells.every((m) => m === 0)).toBe(true)
+    expect(state.struck).toEqual(puzzle.clues.map(() => false))
+    expect(logicalLogic.check(puzzle, solution, state)).toBe('ok')
+  })
+
+  it('is solved once every name is ticked against its items', () => {
+    const namesOnly = stateWith((x, _y, together) => (together && x < N ? TICK : 0))
+    expect(logicalLogic.check(puzzle, solution, namesOnly)).toBe('solved')
+    const everything = stateWith((_x, _y, together) => (together ? TICK : CROSS))
+    expect(logicalLogic.check(puzzle, solution, everything)).toBe('solved')
+  })
+
+  it('is not solved while a name block is unfinished, even with all other blocks done', () => {
+    let skipped = false
+    const state = stateWith((x, _y, together) => {
+      if (!together) return CROSS
+      if (x < N && !skipped) {
+        skipped = true
+        return 0
+      }
+      return TICK
+    })
+    expect(logicalLogic.check(puzzle, solution, state)).toBe('ok')
+  })
+
+  it('reports a wrong tick and a wrong cross, in any block', () => {
+    for (const lowerBlock of [false, true]) {
+      const inBlock = (x: number) => (lowerBlock ? x >= N : x < N)
+      let done = false
+      const wrongTick = stateWith((x, _y, together) => {
+        if (!together && inBlock(x) && !done) {
+          done = true
+          return TICK
+        }
+        return 0
+      })
+      expect(logicalLogic.check(puzzle, solution, wrongTick)).toBe('mistakes')
+      done = false
+      const wrongCross = stateWith((x, _y, together) => {
+        if (together && inBlock(x) && !done) {
+          done = true
+          return CROSS
+        }
+        return 0
+      })
+      expect(logicalLogic.check(puzzle, solution, wrongCross)).toBe('mistakes')
+    }
+  })
+
+  it('ignores struck clues', () => {
+    const state = logicalLogic.initialState(puzzle)
+    state.struck[0] = true
+    expect(logicalLogic.check(puzzle, solution, state)).toBe('ok')
   })
 })
