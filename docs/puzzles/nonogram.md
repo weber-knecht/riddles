@@ -1,6 +1,8 @@
 # Nonogram (Picross)
 
-Classic nonograms in 10x10 and 15x15. Plugin id `nonogram`. The shell's pencil tool is relabelled "Cross". Code in `src/puzzles/nonogram/`.
+Classic nonograms in 10x10 and 15x15 whose picture is a random pattern. Plugin id `nonogram`. The shell's pencil tool is relabelled "Cross". Code in `src/puzzles/nonogram/`.
+
+Nonograms that reveal a recognisable picture are a separate type, Pictures (`docs/puzzles/pictures.md`). It reuses this solver and this board.
 
 Rules: the numbers beside a row or above a column are the lengths of the runs of filled cells in that line, in order, with at least one empty cell between runs. A 0 means the line is empty.
 

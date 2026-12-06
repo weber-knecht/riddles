@@ -27,7 +27,7 @@ src/
     (solver.ts where the solver is its own file; logical also has clue.ts,
      themes.ts and text.ts for its clue model, word lists and sentences)
 test/                 Vitest, Node environment, logic only
-tools/                icon generator, end-to-end smoke test
+tools/                icon generator, end-to-end smoke test, picture library builder
 ```
 
 ## Puzzle plugin contract
@@ -46,6 +46,8 @@ interface PuzzleLogic<P, S, St> {
   pencilIcon?: 'pencil' | 'cross'   // icon of that tool, default 'pencil'
   fillsPage?: boolean        // the board takes the height left on the page, see Sizing
   generate(rng: Rng, sizeId: string, difficulty: Difficulty): { puzzle: P; solution: S }
+  identity?(rng: Rng, sizeId: string, difficulty: Difficulty): string   // what generate will give, see below
+  solvedCaption?(puzzle: P, solution: S): string   // a line for the solved page
   initialState(puzzle: P): St
   check(puzzle: P, solution: S, state: St): 'solved' | 'mistakes' | 'ok'
 }
@@ -75,6 +77,10 @@ Rules:
 
 Register the plugin in `core/registry.ts` (UI) and its logic in `core/logicRegistry.ts` (worker).
 
+## Not handing out the same thing twice
+
+A type that draws from a finite library, such as Pictures, would soon repeat itself. Such a plugin implements `identity`: for the same RNG that `generate` would get, it names what will come out, without building it. `core/fresh.ts` uses it when the shell chooses the puzzle number itself ("New puzzle" without a typed number, "Next puzzle"): it draws numbers until one gives an identity the player has not had. A try costs microseconds; after 5,000 misses the library of that size and level counts as used up and its list starts over. A typed number is never changed. What a started puzzle gives is recorded in the settings under `had`, per puzzle id, size and level. The shown number still reproduces the puzzle on its own.
+
 ## Seeds and determinism
 
 A seed is six characters from `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`. The generator RNG is `createRng(puzzleSeedString(puzzleId, sizeId, difficulty, seed))`, so the same four inputs reproduce the same puzzle for a given generator version. User-entered seeds are upper-cased and stripped of characters outside the alphabet.
@@ -101,14 +107,14 @@ localStorage, falling back to memory when storage is unavailable.
 | Key | Content |
 |-----|---------|
 | `riddles.v1.game.<puzzleId>` | `SavedGame`: schema 1, ids, seed, generator version, puzzle, solution, state, undo snapshot or null, timestamps |
-| `riddles.v1.settings` | `Settings`: schema 1, last chosen size and difficulty per puzzle id |
+| `riddles.v1.settings` | `Settings`: schema 1, last chosen size and difficulty per puzzle id, and optionally `had`: the identities already given per puzzle id, size and level |
 
 Every input autosaves the whole game record. Solving a puzzle clears its record.
 
 Unusable data never breaks the app:
 
 - A record that fails to parse, has another schema, or was written by another generator version (`generatorVersion` differs from the plugin's `version`) is removed, and the menu shows a one-line notice.
-- On start, `pruneUnknown` silently removes game records and last choices of puzzle ids that are not in the registry.
+- On start, `pruneUnknown` silently removes game records, last choices and `had` lists of puzzle ids that are not in the registry.
 - A record that passes these checks but makes the board throw while rendering is caught by an error boundary around the board. It shows "This saved game could not be opened." and a "Discard this game" button.
 - When a save fails (storage full or blocked), the check line shows "Progress could not be saved." and the game continues in memory.
 
@@ -116,7 +122,7 @@ Unusable data never breaks the app:
 
 - **Contents page** (`Menu`): masthead, then one entry per plugin: name, dotted leader and tagline, a "Size" row (only with more than one size) and a "Level" row whose chosen option is circled in pen, "Continue at the bookmark" with the puzzle number if a game is saved, and "New puzzle · …" with an inline discard confirmation. Below the entries: an optional field for a puzzle number, and a footer with the version from `package.json` ("Vol.") and the build time ("Printed").
 - **Puzzle page** (`Solve`): running head ("Contents" leads back), title block (type, size if the type has more than one, "No. {seed}", level as three squares and a word), board frame, tool row, check line. A typed number of up to twelve characters is shrunk to stay on one line. Check writes "Correct so far." or "Contains mistakes." into the check line, or turns the page into the solved page.
-- **Solved page**: the same page with the board read-only, a "Solved" stamp over the lower right of the board frame, and "Next puzzle" (same type, size and level, new number) and "Contents" in place of the tool row. It is only reached through Check, and the saved game is cleared at that moment.
+- **Solved page**: the same page with the board read-only, a "Solved" stamp over the lower right of the board frame, and "Next puzzle" (same type, size and level, new number) and "Contents" in place of the tool row. It is only reached through Check, and the saved game is cleared at that moment. When the plugin provides `solvedCaption`, the caption is written in red handwriting under the board and the stamp stands beside it, so the finished board stays in full view.
 - Entering Solve pushes a history entry; the Android back gesture pops it and returns to the menu. On startup the current entry is normalised to the menu.
 
 ## Offline and updates

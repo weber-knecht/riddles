@@ -1,6 +1,6 @@
 # Riddles
 
-A personal puzzle app for one phone. It generates Sudoku, Binairo, Nonogram and Logical (logic grid) puzzles with exactly one solution and lets you solve them the way you would on paper: no hints, no automatic error marks, check only when you ask.
+A personal puzzle app for one phone. It offers Sudoku, Binairo, Nonogram, Pictures (nonograms that reveal a picture) and Logical (logic grid) puzzles with exactly one solution and lets you solve them the way you would on paper: no hints, no automatic error marks, check only when you ask.
 
 Live app: https://weber-knecht.github.io/riddles/
 
@@ -47,11 +47,21 @@ It prints one PASS or FAIL line per check, closes the browser when done and exit
 
 Opening the app with `?bench` (https://weber-knecht.github.io/riddles/?bench) generates ten hard puzzles per puzzle type and size on the device and lists the average and slowest time. Version 1 targets less than two seconds for the slowest one on the phone.
 
+### Picture library
+
+The pictures of the Pictures puzzle are built from Material Design Icons by a tool that is run by hand, not during the build:
+
+```sh
+node tools/build-pictures.mjs
+```
+
+It reads the selection in `tools/pictures.json` and writes `src/puzzles/pictures/library.json` and the contact sheets in `docs/puzzles/`. See [docs/puzzles/pictures.md](docs/puzzles/pictures.md).
+
 ## Deploy
 
 Every push to `main` runs `.github/workflows/deploy.yml`: install, `npm test`, `npm run build`, then publish `dist/` to GitHub Pages. A failing test stops the deploy. The phone picks the new build up through the update banner.
 
-Releases are annotated git tags (`v1.0.0`, `v1.1.0`, `v1.2.0`). The version number comes from `package.json`.
+Releases are annotated git tags (`v1.0.0` to `v1.3.0`). The version number comes from `package.json`.
 
 ## Documentation
 
@@ -59,6 +69,7 @@ Releases are annotated git tags (`v1.0.0`, `v1.1.0`, `v1.2.0`). The version numb
 - [docs/architecture.md](docs/architecture.md): plugin contract, worker, storage, screens, offline behaviour
 - [docs/puzzles/](docs/puzzles/): how each generator works and how uniqueness and difficulty are guaranteed
 - [design/README.md](design/README.md): the "printed puzzle book" design, with one reference artboard per screen in `design/project/`
+- [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): credit and licences for the picture library and the fonts
 - [CLAUDE.md](CLAUDE.md): working mode for development with Claude Code
 
 Work is tracked as GitHub issues, one per iteration.

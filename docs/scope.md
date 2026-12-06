@@ -1,6 +1,6 @@
 # Project scope
 
-Status: version 1.2.0, as built, 2026-12-06. Version 1.1.0 changed the look; version 1.2.0 adds the Logical.
+Status: version 1.3.0, as built, 2026-12-06. Version 1.1.0 changed the look, 1.2.0 added the Logical, 1.3.0 adds Pictures.
 
 ## Goal
 
@@ -8,12 +8,13 @@ A web app for one person, used on a Samsung Galaxy A26 5G (SM-A266B/DS, 6.7" 108
 
 ## In scope (version 1)
 
-- Puzzle types: Sudoku 9x9, Binairo (Takuzu) 10x10 and 12x12, Nonogram (Picross) 10x10 and 15x15, Logical (logic grid puzzle) with three or four categories of five items. Classic rules only, no variants.
+- Puzzle types: Sudoku 9x9, Binairo (Takuzu) 10x10 and 12x12, Nonogram (Picross) 10x10 and 15x15 with a random pattern, Pictures (nonograms that reveal a picture) 10x10 and 15x15, Logical (logic grid puzzle) with three or four categories of five items. Classic rules only, no variants.
+- Pictures draws from a library of 368 pictures at 15x15 and 251 at 10x10. The app remembers which the player has had and does not repeat one until a size and level is used up. The solved page names the picture.
 - A Logical has English text clues from eleven everyday themes. The themes and their wording are data in the plugin.
 - Three difficulty levels per type, graded by the solving techniques required, not only by clue count.
 - Every puzzle has a visible seed, printed as its number ("No. K7QF2M"); entering the same number with the same size and difficulty regenerates the same puzzle.
 - One in-progress game per puzzle type, auto-saved, resumed on return.
-- Pencil marks (small candidate notes) where the puzzle type has them on paper: Sudoku yes, Binairo, Nonogram and Logical no.
+- Pencil marks (small candidate notes) where the puzzle type has them on paper: Sudoku yes, Binairo, Nonogram, Pictures and Logical no.
 - Eraser and single-step undo.
 - Check on request: reports whether the current grid is correct. Nothing is marked automatically.
 - Solved page: when Check finds the grid solved, the finished board stays on screen, read-only, under a red "Solved" stamp, with "Next puzzle" and "Contents" below it.
@@ -50,7 +51,7 @@ A web app for one person, used on a Samsung Galaxy A26 5G (SM-A266B/DS, 6.7" 108
 - Input model per puzzle type:
   - Sudoku: tap a cell, tap a digit on a fixed number row at the bottom. Toggle between pen and pencil. Tap the same digit again to erase it.
   - Binairo: tap a cell to cycle empty, 0, 1.
-  - Nonogram: tap to fill, a mode toggle (Cross) to mark crosses. Drag to paint a run of cells along a row or column.
+  - Nonogram and Pictures: tap to fill, a mode toggle (Cross) to mark crosses. Drag to paint a run of cells along a row or column.
   - Logical: tap a cell to cycle empty, cross, tick. Drag to cross out a run of empty cells. A tick crosses out nothing for you. Tap a clue to strike it through.
 
 ## Look
@@ -94,6 +95,12 @@ None.
 
 ## Resolved decisions
 
+- 2026-12-06 (iteration 8, issue #10): After feedback that a solved Nonogram should show a picture, Pictures became a fifth puzzle type. The random Nonogram stays as it is, so the player can choose; two entries were preferred over a third choice row inside Nonogram.
+- 2026-12-06: The pictures come from Material Design Icons (Apache 2.0), shrunk by a development tool into a committed library. The selection is a judgement; Jakob vetoes from the contact sheets in `docs/puzzles/`.
+- 2026-12-06: Levels of Pictures are thirds of the library by solving effort. Hard means the most laborious third, not "needs a contradiction step" as in the random Nonogram.
+- 2026-12-06: The app remembers the pictures the player has had and skips them; a typed number always gives its picture. The number also decides whether a picture is mirrored.
+- 2026-12-06: The solved page of Pictures names the picture. With such a caption the stamp stands beside it below the board, so the picture stays in full view.
+- 2026-12-06: Version 1.3.0 is the annotated tag `v1.3.0`.
 - 2026-12-06 (iteration 7, issue #9): The Logical is the fourth puzzle type. Sizes are "Small" (three categories) and "Large" (four), both with five items and the triangular magazine grid.
 - 2026-12-06: The puzzle page of a Logical is fixed; only the clue list scrolls. This is the one exception to "nothing scrolls while solving".
 - 2026-12-06: Clue types are "is", "is not", comparison on the ordered category and "either … or". "Next to" and "of A and B, one … the other …" are left out.
